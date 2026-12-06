@@ -15,7 +15,14 @@ function validate(values) {
   return errors;
 }
 
-export default function EnquiryForm({ requirementOptions, initialRequirement = '', initialDetails = '' }) {
+export default function EnquiryForm({
+  requirementOptions = [],
+  initialRequirement = '',
+  initialDetails = '',
+  idPrefix = 'enquiry',
+  embedded = false,
+  autoFocus = false,
+}) {
   const [values, setValues] = useState({
     ...empty,
     requirement: initialRequirement || requirementOptions[0] || '',
@@ -59,25 +66,27 @@ export default function EnquiryForm({ requirementOptions, initialRequirement = '
     }
   };
 
+  const fieldId = (name) => `${idPrefix}-${name}`;
+
   const field = (name) => ({
     name,
-    id: `enquiry-${name}`,
+    id: fieldId(name),
     value: values[name],
     onChange: update,
     'aria-invalid': Boolean(errors[name]) || undefined,
-    'aria-describedby': errors[name] ? `enquiry-${name}-error` : undefined,
+    'aria-describedby': errors[name] ? `${fieldId(name)}-error` : undefined,
   });
 
   const errorText = (name) =>
     errors[name] && (
-      <span className="field__error" id={`enquiry-${name}-error`}>
+      <span className="field__error" id={`${fieldId(name)}-error`}>
         {errors[name]}
       </span>
     );
 
   if (status.state === 'success') {
     return (
-      <div className="enquiry-form enquiry-form--success" role="status">
+      <div className={`enquiry-form enquiry-form--success${embedded ? ' enquiry-form--embedded' : ''}`} role="status">
         <CheckCircle2 size={48} aria-hidden="true" />
         <h3>Enquiry sent</h3>
         <p>{status.message}</p>
@@ -91,32 +100,34 @@ export default function EnquiryForm({ requirementOptions, initialRequirement = '
   const submitting = status.state === 'submitting';
 
   return (
-    <form className="enquiry-form" onSubmit={submit} noValidate>
-      <div className="enquiry-form__head">
-        <h3>Request a quote</h3>
-        <p>Fields marked * are required.</p>
-      </div>
+    <form className={`enquiry-form${embedded ? ' enquiry-form--embedded' : ''}`} onSubmit={submit} noValidate>
+      {!embedded && (
+        <div className="enquiry-form__head">
+          <h3>Request a quote</h3>
+          <p>Fields marked * are required.</p>
+        </div>
+      )}
 
       <div className="field-row">
         <div className="field">
-          <label htmlFor="enquiry-name">Name *</label>
-          <input {...field('name')} autoComplete="name" required />
+          <label htmlFor={fieldId('name')}>Name *</label>
+          <input {...field('name')} autoComplete="name" required {...(autoFocus ? { 'data-autofocus': 'true' } : {})} />
           {errorText('name')}
         </div>
         <div className="field">
-          <label htmlFor="enquiry-company">Company</label>
+          <label htmlFor={fieldId('company')}>Company</label>
           <input {...field('company')} autoComplete="organization" />
         </div>
       </div>
 
       <div className="field-row">
         <div className="field">
-          <label htmlFor="enquiry-email">Work email *</label>
+          <label htmlFor={fieldId('email')}>Work email *</label>
           <input {...field('email')} type="email" autoComplete="email" required />
           {errorText('email')}
         </div>
         <div className="field">
-          <label htmlFor="enquiry-phone">Phone</label>
+          <label htmlFor={fieldId('phone')}>Phone</label>
           <input {...field('phone')} type="tel" autoComplete="tel" />
           {errorText('phone')}
         </div>
@@ -124,7 +135,7 @@ export default function EnquiryForm({ requirementOptions, initialRequirement = '
 
       <div className="field-row">
         <div className="field">
-          <label htmlFor="enquiry-requirement">What do you need?</label>
+          <label htmlFor={fieldId('requirement')}>What do you need?</label>
           <select {...field('requirement')}>
             {requirementOptions.map((option) => (
               <option key={option}>{option}</option>
@@ -132,13 +143,13 @@ export default function EnquiryForm({ requirementOptions, initialRequirement = '
           </select>
         </div>
         <div className="field">
-          <label htmlFor="enquiry-location">Site location</label>
+          <label htmlFor={fieldId('location')}>Site location</label>
           <input {...field('location')} autoComplete="address-level2" placeholder="City, State" />
         </div>
       </div>
 
       <div className="field">
-        <label htmlFor="enquiry-details">Project details</label>
+        <label htmlFor={fieldId('details')}>Project details</label>
         <textarea
           {...field('details')}
           rows={5}
@@ -148,7 +159,7 @@ export default function EnquiryForm({ requirementOptions, initialRequirement = '
       </div>
 
       <div className="field--trap" aria-hidden="true">
-        <label htmlFor="enquiry-website">Website</label>
+        <label htmlFor={fieldId('website')}>Website</label>
         <input {...field('website')} tabIndex={-1} autoComplete="off" />
       </div>
 

@@ -2,13 +2,14 @@ import { Outlet, ScrollRestoration, useNavigation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import FloatingActions from './FloatingActions.jsx';
+import { QuoteProvider } from './QuoteModal.jsx';
 import { company } from '../data/site.js';
 
 const socialProfiles = Object.values(company.social).filter(Boolean);
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
   name: company.name,
   alternateName: company.short,
   url: company.url,
@@ -19,11 +20,21 @@ const organizationSchema = {
   ...(company.founded && { foundingDate: String(company.founded) }),
   address: {
     '@type': 'PostalAddress',
-    ...(company.address && { streetAddress: company.address }),
+    ...((company.streetAddress || company.address) && { streetAddress: company.streetAddress || company.address }),
     addressLocality: 'Hyderabad',
     addressRegion: 'Telangana',
+    ...(company.postalCode && { postalCode: company.postalCode }),
     addressCountry: 'IN',
   },
+  ...(company.latitude != null &&
+    company.longitude != null && {
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: company.latitude,
+        longitude: company.longitude,
+      },
+    }),
+  ...(company.mapLink && { hasMap: company.mapLink }),
   ...(socialProfiles.length && { sameAs: socialProfiles }),
 };
 
@@ -31,7 +42,7 @@ export default function Layout() {
   const navigation = useNavigation();
 
   return (
-    <>
+    <QuoteProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -44,6 +55,6 @@ export default function Layout() {
       <FloatingActions />
       <ScrollRestoration />
       <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
-    </>
+    </QuoteProvider>
   );
 }

@@ -75,8 +75,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.no-scroll {
+body.no-scroll,
+body.quote-open {
   overflow: hidden;
+}
+
+body.quote-open {
+  overscroll-behavior: none;
 }
 
 img {

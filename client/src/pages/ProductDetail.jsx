@@ -8,11 +8,13 @@ import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { ErrorBlock } from '../components/StatusBlock.jsx';
 import NotFound from './NotFound.jsx';
+import { useQuote } from '../components/QuoteModal.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { company, processSteps, standards, whatsappLink } from '../data/site.js';
 
 export default function ProductDetail() {
   const { slug } = useParams();
+  const { openQuote } = useQuote();
   const { data, error, loading, retry } = useApi('/products');
 
   if (loading) return <div className="page-loading skeleton" aria-busy="true" aria-label="Loading product" />;
@@ -47,9 +49,9 @@ export default function ProductDetail() {
         text={product.summary}
       >
         <div className="actions hero-reveal hero-reveal--last">
-          <Link className="button button--accent" to={`/contact?product=${product.slug}`} viewTransition>
+          <button type="button" className="button button--accent" onClick={() => openQuote({ productSlug: product.slug })}>
             Request a quote <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </button>
           {category && (
             <Link className="button button--ghost" to={`/products?category=${category.id}`} viewTransition>
               More {category.label.toLowerCase()}
@@ -125,9 +127,9 @@ export default function ProductDetail() {
               </span>
               <h3>Get a quotation</h3>
               <p>Share your ratings, quantity and site details. Our estimation desk responds {company.responseTime}.</p>
-              <Link className="button button--block" to={`/contact?product=${product.slug}`} viewTransition>
+              <button type="button" className="button button--block" onClick={() => openQuote({ productSlug: product.slug })}>
                 Request a quote <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </button>
               <a className="button button--outline button--block" href={company.phoneHref}>
                 <Phone size={16} aria-hidden="true" /> {company.phone}
               </a>
@@ -178,7 +180,10 @@ export default function ProductDetail() {
         </section>
       )}
 
-      <CtaBand title={product.category === 'custom' ? undefined : `Need ${product.name} for your project?`} />
+      <CtaBand
+        productSlug={product.slug}
+        title={product.category === 'custom' ? undefined : `Need ${product.name} for your project?`}
+      />
     </>
   );
 }

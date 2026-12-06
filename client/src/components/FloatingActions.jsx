@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUp, FileText, Phone } from 'lucide-react';
+import { ArrowUp, FileText, Mail, Phone } from 'lucide-react';
 import { WhatsAppIcon } from './Icon.jsx';
+import { useQuote } from './QuoteModal.jsx';
 import { company, whatsappLink } from '../data/site.js';
 
 export default function FloatingActions() {
   const [scrolled, setScrolled] = useState(false);
+  const { openQuote } = useQuote();
   const whatsapp = whatsappLink();
 
   useEffect(() => {
@@ -27,8 +28,16 @@ export default function FloatingActions() {
         >
           <ArrowUp size={20} aria-hidden="true" />
         </button>
+        <a className="fab fab--link fab--email" href={`mailto:${company.email}`} aria-label={`Email ${company.email}`}>
+          <Mail size={22} aria-hidden="true" />
+          <span className="fab__label">Email us</span>
+        </a>
+        <a className="fab fab--link fab--call" href={company.phoneHref} aria-label={`Call ${company.phone}`}>
+          <Phone size={22} aria-hidden="true" />
+          <span className="fab__label">Call us</span>
+        </a>
         {whatsapp && (
-          <a className="fab fab--whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+          <a className="fab fab--link fab--whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
             <WhatsAppIcon size={26} />
             <span className="fab__label">Chat with us</span>
           </a>
@@ -46,10 +55,10 @@ export default function FloatingActions() {
             WhatsApp
           </a>
         )}
-        <Link className="action-bar__primary" to="/contact" viewTransition>
+        <button type="button" className="action-bar__primary" onClick={() => openQuote()}>
           <FileText size={19} aria-hidden="true" />
           Get a quote
-        </Link>
+        </button>
       </nav>
     </>
   );

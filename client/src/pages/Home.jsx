@@ -11,6 +11,7 @@ import PlaceholderBadge from '../components/PlaceholderBadge.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { ErrorBlock, SkeletonGrid } from '../components/StatusBlock.jsx';
+import { useQuote } from '../components/QuoteModal.jsx';
 import { useApi } from '../hooks/useApi.js';
 import {
   certificates,
@@ -29,6 +30,7 @@ import {
 const heroPoints = ['IEC 61439 / IS 8623 assemblies', 'Witness testing on request', 'Pan-India delivery'];
 
 function Hero() {
+  const { openQuote } = useQuote();
   const [years] = stats;
   return (
     <section className="hero">
@@ -46,9 +48,9 @@ function Hero() {
             tested in Hyderabad, delivered across India.
           </p>
           <div className="actions hero-reveal hero-reveal--last">
-            <Link className="button button--accent button--lg" to="/contact" viewTransition>
+            <button type="button" className="button button--accent button--lg" onClick={() => openQuote()}>
               Request a quote <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            </button>
             <Link className="button button--ghost button--lg" to="/products" viewTransition>
               Explore products
             </Link>

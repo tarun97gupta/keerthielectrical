@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { useApi } from '../hooks/useApi.js';
 import { company, navLinks } from '../data/site.js';
+import { useQuote } from './QuoteModal.jsx';
 
 function MegaMenu({ categories, products }) {
   return (
@@ -38,6 +39,12 @@ export default function Header() {
   const [megaSuppressed, setMegaSuppressed] = useState(false);
   const location = useLocation();
   const { data } = useApi('/products');
+  const { openQuote } = useQuote();
+
+  const requestQuote = () => {
+    setOpen(false);
+    openQuote();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -112,9 +119,9 @@ export default function Header() {
               ),
             )}
             <div className="nav-links__contact">
-              <Link className="button button--block" to="/contact" viewTransition>
+              <button type="button" className="button button--block" onClick={requestQuote}>
                 Request a quote <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </button>
               <a href={company.phoneHref}>
                 <Phone size={16} aria-hidden="true" /> {company.phone}
               </a>
@@ -125,9 +132,9 @@ export default function Header() {
           </nav>
 
           <div className="nav-actions">
-            <Link className="button button--small" to="/contact" viewTransition>
+            <button type="button" className="button button--small" onClick={requestQuote}>
               Request a quote <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            </button>
             <button
               type="button"
               className="menu-toggle"

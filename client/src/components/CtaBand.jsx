@@ -1,14 +1,16 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import Reveal from './Reveal.jsx';
 import { WhatsAppIcon } from './Icon.jsx';
+import { useQuote } from './QuoteModal.jsx';
 import { company, whatsappLink } from '../data/site.js';
 
 export default function CtaBand({
   eyebrow = 'Start your project',
   title = 'Have a requirement in mind?',
   text = `Share your specifications and our estimation desk will respond ${company.responseTime}.`,
+  productSlug = '',
 }) {
+  const { openQuote } = useQuote();
   const whatsapp = whatsappLink();
 
   return (
@@ -21,9 +23,9 @@ export default function CtaBand({
             <p>{text}</p>
           </div>
           <div className="cta__actions">
-            <Link className="button button--accent" to="/contact" viewTransition>
+            <button type="button" className="button button--accent" onClick={() => openQuote({ productSlug })}>
               Request a quote <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            </button>
             <a className="button button--ghost" href={company.phoneHref}>
               <Phone size={16} aria-hidden="true" /> {company.phone}
             </a>

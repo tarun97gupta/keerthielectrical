@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { WhatsAppIcon } from './Icon.jsx';
 import { company, navLinks, standards, whatsappLink } from '../data/site.js';
+import { useQuote } from './QuoteModal.jsx';
 
 const productLinks = [
   { label: 'Electrical panels', category: 'panels' },
@@ -15,6 +16,7 @@ const socialIcons = { linkedin: Linkedin, facebook: Facebook, instagram: Instagr
 export default function Footer() {
   const socials = Object.entries(company.social).filter(([, url]) => url);
   const whatsapp = whatsappLink();
+  const { openQuote } = useQuote();
 
   return (
     <footer className="site-footer">
@@ -22,9 +24,9 @@ export default function Footer() {
         <h2>
           Have a drawing or a specification? <span>Let’s engineer it.</span>
         </h2>
-        <Link className="footer__lead-link" to="/contact" viewTransition aria-label="Request a quote">
+        <button type="button" className="footer__lead-link" onClick={() => openQuote()} aria-label="Request a quote">
           <ArrowUpRight size={30} aria-hidden="true" />
-        </Link>
+        </button>
       </div>
 
       <div className="container footer__grid">
@@ -110,7 +112,14 @@ export default function Footer() {
             )}
             <li>
               <MapPin size={16} aria-hidden="true" />
-              <span>{company.address || company.location}</span>
+              {company.mapLink ? (
+                <a className="footer__address" href={company.mapLink} target="_blank" rel="noopener noreferrer">
+                  {company.address || company.location}
+                  {company.plusCode && <span>Plus code {company.plusCode}</span>}
+                </a>
+              ) : (
+                <span>{company.address || company.location}</span>
+              )}
             </li>
             <li>
               <Clock size={16} aria-hidden="true" />

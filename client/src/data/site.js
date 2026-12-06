@@ -16,10 +16,18 @@ export const company = {
   // Digits only, with country code. Leave empty to hide every WhatsApp button.
   whatsapp: '919949434761',
   location: 'Hyderabad, Telangana, India',
-  // Full postal address of the factory / office. Shown on Contact and in search-engine data when set.
-  address: '',
+  // Full postal address of the factory / office. Shown on Contact, the footer, and in search-engine data.
+  address: '07-067/3, IDA Jeedimetla, Subhash Nagar, Quthbullapur, Hyderabad, Telangana 500055',
+  streetAddress: '07-067/3, IDA Jeedimetla, Subhash Nagar, Quthbullapur',
+  postalCode: '500055',
+  // Plus Code from the Google Maps listing (GF65+F4, Hyderabad).
+  plusCode: 'GF65+F4',
+  // Center of that Plus Code cell.
+  latitude: 17.5111875,
+  longitude: 78.4578125,
   // Google Maps → Share → Embed a map → copy the `src` URL. Leave empty to hide the map.
-  mapEmbedUrl: '',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=17.5111875,78.4578125&z=16&hl=en&output=embed',
+  mapLink: 'https://www.google.com/maps/search/?api=1&query=17.5111875%2C78.4578125',
   hours: 'Mon – Sat, 9:30 AM – 6:30 PM IST',
   responseTime: 'within two working days',
   founded: null,
@@ -33,6 +41,15 @@ export const company = {
 
 export const whatsappLink = (message = 'Hello KEE, I would like to discuss a requirement.') =>
   company.whatsapp ? `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}` : null;
+
+const hemisphere = (value, positive, negative) => `${Math.abs(value).toFixed(5)}° ${value >= 0 ? positive : negative}`;
+
+export const coordinateLabel =
+  company.latitude != null && company.longitude != null
+    ? [company.plusCode, `${hemisphere(company.latitude, 'N', 'S')}, ${hemisphere(company.longitude, 'E', 'W')}`]
+        .filter(Boolean)
+        .join(' · ')
+    : company.plusCode || '';
 
 export const navLinks = [
   { to: '/', label: 'Home' },

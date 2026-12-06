@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Icon from './Icon.jsx';
+import { useQuote } from './QuoteModal.jsx';
 
 export default function ProductCard({ product, categoryLabel, showHighlights = true }) {
+  const { openQuote } = useQuote();
   const number = String(product.id).padStart(2, '0');
   const isCustom = product.slug === 'custom-solutions';
 
@@ -34,9 +36,9 @@ export default function ProductCard({ product, categoryLabel, showHighlights = t
         <span className="product-card__more">
           View details <ArrowUpRight size={16} aria-hidden="true" />
         </span>
-        <Link className="product-card__quote" to={`/contact?product=${product.slug}`} viewTransition>
+        <button type="button" className="product-card__quote" onClick={() => openQuote({ productSlug: product.slug })}>
           {isCustom ? 'Discuss' : 'Get quote'} <ArrowRight size={15} aria-hidden="true" />
-        </Link>
+        </button>
       </div>
     </article>
   );

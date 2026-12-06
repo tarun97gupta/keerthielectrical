@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, LocateFixed, Mail, MapPin, Phone } from 'lucide-react';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import Faq from '../components/Faq.jsx';
 import { WhatsAppIcon } from '../components/Icon.jsx';
@@ -7,7 +7,7 @@ import PageHero from '../components/PageHero.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { useApi } from '../hooks/useApi.js';
-import { company, faqs, whatsappLink } from '../data/site.js';
+import { company, coordinateLabel, faqs, whatsappLink } from '../data/site.js';
 
 const FALLBACK_OPTIONS = [
   'LT Distribution Panels',
@@ -35,7 +35,20 @@ export default function Contact() {
     { icon: <Phone size={20} aria-hidden="true" />, label: 'Sales & support', value: company.phone, href: company.phoneHref },
     { icon: <Mail size={20} aria-hidden="true" />, label: 'Email', value: company.email, href: `mailto:${company.email}` },
     whatsapp && { icon: <WhatsAppIcon size={20} />, label: 'WhatsApp', value: 'Chat with our team', href: whatsapp, external: true },
-    { icon: <MapPin size={20} aria-hidden="true" />, label: company.address ? 'Factory & office' : 'Based in', value: company.address || company.location },
+    {
+      icon: <MapPin size={20} aria-hidden="true" />,
+      label: company.address ? 'Factory & office' : 'Based in',
+      value: company.address || company.location,
+      href: company.mapLink,
+      external: Boolean(company.mapLink),
+    },
+    coordinateLabel && {
+      icon: <LocateFixed size={20} aria-hidden="true" />,
+      label: 'Google coordinates',
+      value: coordinateLabel,
+      href: company.mapLink,
+      external: Boolean(company.mapLink),
+    },
     { icon: <Clock size={20} aria-hidden="true" />, label: 'Working hours', value: company.hours },
   ].filter(Boolean);
 
