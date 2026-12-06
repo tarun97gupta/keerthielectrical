@@ -1,0 +1,181 @@
+import { useState } from 'react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { apiRequest } from '../hooks/useApi.js';
+import { company } from '../data/site.js';
+
+const empty = { name: '', company: '', email: '', phone: '', location: '', requirement: '', details: '', website: '' };
+
+function validate(values) {
+  const errors = {};
+  if (values.name.trim().length < 2) errors.name = 'Please enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'Please enter a valid email address.';
+  if (values.phone.trim() && !/^[+\d][\d\s()-]{6,19}$/.test(values.phone.trim()))
+    errors.phone = 'Please enter a valid phone number.';
+  if (values.details.trim() && values.details.trim().length < 10) errors.details = 'Please add a little more detail.';
+  return errors;
+}
+
+export default function EnquiryForm({ requirementOptions, initialRequirement = '', initialDetails = '' }) {
+  const [values, setValues] = useState({
+    ...empty,
+    requirement: initialRequirement || requirementOptions[0] || '',
+    details: initialDetails,
+  });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
+
+  const update = (event) => {
+    const { name, value } = event.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      setStatus({ state: 'error', message: 'Please check the highlighted fields.' });
+      event.currentTarget.querySelector(`[name="${Object.keys(found)[0]}"]`)?.focus();
+      return;
+    }
+
+    setStatus({ state: 'submitting', message: '' });
+    try {
+      await apiRequest('/enquiries', { method: 'POST', body: JSON.stringify(values) });
+      setStatus({
+        state: 'success',
+        message: `Thanks, ${values.name.trim().split(' ')[0]}. Your enquiry has reached the KEE team — we’ll respond ${company.responseTime}.`,
+      });
+      setValues({ ...empty, requirement: requirementOptions[0] || '' });
+    } catch (error) {
+      if (error.fields) setErrors(error.fields);
+      setStatus({
+        state: 'error',
+        message: error.fields
+          ? error.message
+          : `${error.message}. You can also email us at ${company.email}.`,
+      });
+    }
+  };
+
+  const field = (name) => ({
+    name,
+    id: `enquiry-${name}`,
+    value: values[name],
+    onChange: update,
+    'aria-invalid': Boolean(errors[name]) || undefined,
+    'aria-describedby': errors[name] ? `enquiry-${name}-error` : undefined,
+  });
+
+  const errorText = (name) =>
+    errors[name] && (
+      <span className="field__error" id={`enquiry-${name}-error`}>
+        {errors[name]}
+      </span>
+    );
+
+  if (status.state === 'success') {
+    return (
+      <div className="enquiry-form enquiry-form--success" role="status">
+        <CheckCircle2 size={48} aria-hidden="true" />
+        <h3>Enquiry sent</h3>
+        <p>{status.message}</p>
+        <button type="button" className="button button--outline" onClick={() => setStatus({ state: 'idle', message: '' })}>
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  const submitting = status.state === 'submitting';
+
+  return (
+    <form className="enquiry-form" onSubmit={submit} noValidate>
+      <div className="enquiry-form__head">
+        <h3>Request a quote</h3>
+        <p>Fields marked * are required.</p>
+      </div>
+
+      <div className="field-row">
+        <div className="field">
+          <label htmlFor="enquiry-name">Name *</label>
+          <input {...field('name')} autoComplete="name" required />
+          {errorText('name')}
+        </div>
+        <div className="field">
+          <label htmlFor="enquiry-company">Company</label>
+          <input {...field('company')} autoComplete="organization" />
+        </div>
+      </div>
+
+      <div className="field-row">
+        <div className="field">
+          <label htmlFor="enquiry-email">Work email *</label>
+          <input {...field('email')} type="email" autoComplete="email" required />
+          {errorText('email')}
+        </div>
+        <div className="field">
+          <label htmlFor="enquiry-phone">Phone</label>
+          <input {...field('phone')} type="tel" autoComplete="tel" />
+          {errorText('phone')}
+        </div>
+      </div>
+
+      <div className="field-row">
+        <div className="field">
+          <label htmlFor="enquiry-requirement">What do you need?</label>
+          <select {...field('requirement')}>
+            {requirementOptions.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="enquiry-location">Site location</label>
+          <input {...field('location')} autoComplete="address-level2" placeholder="City, State" />
+        </div>
+      </div>
+
+      <div className="field">
+        <label htmlFor="enquiry-details">Project details</label>
+        <textarea
+          {...field('details')}
+          rows={5}
+          placeholder="Ratings, quantity, enclosure / IP requirement, timeline — anything that helps us quote accurately."
+        />
+        {errorText('details')}
+      </div>
+
+      <div className="field--trap" aria-hidden="true">
+        <label htmlFor="enquiry-website">Website</label>
+        <input {...field('website')} tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <button className="button button--block" type="submit" disabled={submitting}>
+        {submitting ? (
+          <>
+            <Loader2 size={18} className="spin" aria-hidden="true" /> Sending…
+          </>
+        ) : (
+          <>
+            Send enquiry <ArrowRight size={16} aria-hidden="true" />
+          </>
+        )}
+      </button>
+
+      <p className="form-consent">
+        By sending this form you agree that {company.short} may contact you about your enquiry. We never share your
+        details.
+      </p>
+
+      <p className={`form-message ${status.state === 'error' ? 'is-error' : ''}`} role="status" aria-live="polite">
+        {status.state === 'error' && (
+          <>
+            <AlertCircle size={16} aria-hidden="true" /> {status.message}
+          </>
+        )}
+      </p>
+    </form>
+  );
+}

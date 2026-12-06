@@ -1,0 +1,22 @@
+{
+  "name": "kef-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Keerthi Electrical Enterprises website - React client with a Node.js (Express) API server.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,cyan \"npm:dev -w server\" \"npm:dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "preview": "npm run build && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

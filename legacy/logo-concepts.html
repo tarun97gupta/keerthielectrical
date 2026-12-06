@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEF Logo Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a34;--navy2:#0c315f;--blue:#2672ce;--light:#7eb7f4;--muted:#65738a;--line:#d5deea;--paper:#f8fafc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:Barlow,Arial,sans-serif}
+header{padding:48px 16px 16px;max-width:1180px;margin:auto}
+h1{font:700 2rem Poppins,sans-serif;letter-spacing:-.03em;margin:0 0 6px}
+header p{color:var(--muted);margin:0;font-size:1.05rem}
+main{max-width:1180px;margin:auto;padding:16px 16px 64px;display:grid;gap:28px}
+.concept{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.concept h2{font:600 1.15rem Poppins,sans-serif;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.concept h2 b{font:600 .72rem Poppins;color:var(--blue);letter-spacing:.14em}
+.concept h2 em{font:600 .62rem Poppins;font-style:normal;background:var(--blue);color:#fff;padding:3px 8px;border-radius:20px;letter-spacing:.08em}
+.concept>p{color:var(--muted);margin:0 0 18px;max-width:760px}
+.row{display:grid;grid-template-columns:1fr 1fr 1.5fr .8fr;gap:14px}
+.tile{border-radius:12px;min-height:190px;display:flex;align-items:center;justify-content:center;padding:22px;border:1px solid var(--line)}
+.light{background:#fff;--ink:#071a34;--accent:#2672ce;--hole:#fff;--soft:#d5deea}
+.dark{background:linear-gradient(140deg,#041226,#0b264b 60%,#16477d);border-color:#0b264b;--ink:#fff;--accent:#7eb7f4;--hole:#0a2346;--soft:#2a4a74}
+.tile svg.mark{width:100%;max-width:210px;height:auto}
+.tile svg.mark.sq{max-width:150px}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup svg{height:52px;width:auto;flex:none}
+.lockup .div{width:1px;align-self:stretch;background:var(--soft)}
+.lockup strong{display:block;font:600 .8rem Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.lockup span{display:block;font:500 .9rem Barlow,sans-serif;color:var(--accent);margin-top:2px}
+.fav{flex-direction:column;gap:12px;background:var(--paper)}
+.fav div{display:flex;align-items:end;gap:14px}
+.fav small{font-size:.75rem;color:var(--muted)}
+.fav svg{display:block}
+.dark{--edge:#3d6aa3}
+.row.r2{grid-template-columns:1fr 1fr 1fr}
+.ctx-label{margin:26px 0 10px!important;font:600 .72rem Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mock-header,.mock-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px;min-height:78px;border-radius:12px}
+.mock-header{background:#fff;border:1px solid var(--line);margin-bottom:12px}
+.mock-footer{background:#05142a;color:#c2d0e2}
+.mock-footer p{margin:0;font-size:.95rem}
+.mock-brand{display:flex;align-items:center;gap:10px}
+.mock-brand svg{width:44px;height:44px;flex:none}
+.mock-brand span{text-transform:uppercase;font:700 .81rem/1.2 Poppins,Arial,sans-serif;letter-spacing:.055em;color:#102039;white-space:nowrap}
+.mock-footer .mock-brand span{color:#fff}
+.mock-header nav{display:flex;gap:4px}
+.mock-header nav a{padding:27px 10px 24px;color:#33425a;font-weight:500;border-bottom:3px solid transparent}
+.mock-header nav a.on{color:var(--blue);border-color:var(--blue)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pair h3{font:600 .95rem Poppins,sans-serif;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.pair h3 em{font:600 .58rem Poppins;font-style:normal;background:var(--blue);color:#fff;padding:3px 8px;border-radius:20px;letter-spacing:.08em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .tile svg.mark.sq{max-width:190px}
+.round1{border-top:1px solid var(--line);padding-top:20px}
+.round1 summary{cursor:pointer;font:600 1rem Poppins,sans-serif;color:var(--muted);margin-bottom:20px}
+.round1 .concept{margin-bottom:28px}
+@media(max-width:1100px){.mock-header nav{display:none}}
+@media(max-width:900px){.row,.row.r2{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
+@media(max-width:520px){.row,.row.r2,.duo{grid-template-columns:1fr}.lockup strong{white-space:normal}.mock-brand span{white-space:normal}.mock-footer{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:18px}}
+</style>
+</head>
+<body>
+
+<!-- ============ SHARED SYMBOLS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- K: shared by every concept -->
+    <polygon id="k" points="0,0 12,0 12,24 30,0 45,0 26.89,24.15 46,56 32,56 19.11,34.52 12,44 12,56 0,56"/>
+    <g id="f">
+      <rect x="98" y="0" width="12" height="56"/>
+      <rect x="98" y="0" width="36" height="12"/>
+      <rect x="98" y="22" width="30" height="12"/>
+    </g>
+
+    <!-- 1. Busbar KEF: the E is three busbars (L1 / L2 / L3) -->
+    <symbol id="c1" viewBox="0 0 134 56">
+      <g style="fill:var(--ink)"><use href="#k"/><use href="#f"/></g>
+      <g style="fill:var(--accent)">
+        <rect x="55" y="0" width="34" height="12"/>
+        <rect x="55" y="22" width="34" height="12"/>
+        <rect x="55" y="44" width="34" height="12"/>
+      </g>
+      <g style="fill:var(--hole)">
+        <circle cx="61.5" cy="6" r="2.3"/><circle cx="82.5" cy="6" r="2.3"/>
+        <circle cx="61.5" cy="28" r="2.3"/><circle cx="82.5" cy="28" r="2.3"/>
+        <circle cx="61.5" cy="50" r="2.3"/><circle cx="82.5" cy="50" r="2.3"/>
+      </g>
+    </symbol>
+
+    <!-- Plain KEF (solid E) used inside the panel icon -->
+    <symbol id="kef" viewBox="0 0 134 56">
+      <use href="#k"/><use href="#f"/>
+      <rect x="55" y="0" width="12" height="56"/>
+      <rect x="55" y="0" width="34" height="12"/>
+      <rect x="55" y="22" width="30" height="12"/>
+      <rect x="55" y="44" width="34" height="12"/>
+    </symbol>
+
+    <!-- 2. Panel enclosure icon -->
+    <symbol id="c2" viewBox="0 0 120 120">
+      <rect x="4" y="4" width="112" height="112" rx="14" fill="#071a34" style="stroke:var(--edge,none)" stroke-width="2"/>
+      <use href="#panelInner"/>
+    </symbol>
+
+    <!-- Panel contents (door, MCB row, KEF, pilot lamps) on a 120 grid; reused by the icon and the badge -->
+    <g id="panelInner">
+      <rect x="12" y="12" width="96" height="96" rx="8" fill="none" stroke="#2a4f80" stroke-width="1.5"/>
+      <rect x="22" y="31" width="76" height="3" fill="#2a4f80"/>
+      <g fill="#7eb7f4">
+        <rect x="26" y="22" width="8" height="20" rx="1.5"/><rect x="38" y="22" width="8" height="20" rx="1.5"/>
+        <rect x="50" y="22" width="8" height="20" rx="1.5"/><rect x="62" y="22" width="8" height="20" rx="1.5"/>
+        <rect x="74" y="22" width="8" height="20" rx="1.5"/><rect x="86" y="22" width="8" height="20" rx="1.5"/>
+      </g>
+      <g fill="#071a34">
+        <rect x="28.5" y="26" width="3" height="5"/><rect x="40.5" y="26" width="3" height="5"/>
+        <rect x="52.5" y="31" width="3" height="5"/><rect x="64.5" y="26" width="3" height="5"/>
+        <rect x="76.5" y="26" width="3" height="5"/><rect x="88.5" y="31" width="3" height="5"/>
+      </g>
+      <use href="#kef" x="26" y="54" width="68" height="28.4" fill="#fff"/>
+      <circle cx="49" cy="96" r="3.4" fill="#7eb7f4"/>
+      <circle cx="60" cy="96" r="3.4" fill="#fff"/>
+      <circle cx="71" cy="96" r="3.4" fill="#2672ce"/>
+    </g>
+
+    <!-- Simplified panel for favicons: 4 larger MCBs, bigger KEF, no lamps -->
+    <symbol id="c2s" viewBox="0 0 120 120">
+      <rect width="120" height="120" rx="24" fill="#071a34"/>
+      <rect x="14" y="32" width="92" height="4" fill="#2a4f80"/>
+      <g fill="#7eb7f4">
+        <rect x="23" y="20" width="14" height="28" rx="2"/><rect x="43" y="20" width="14" height="28" rx="2"/>
+        <rect x="63" y="20" width="14" height="28" rx="2"/><rect x="83" y="20" width="14" height="28" rx="2"/>
+      </g>
+      <g fill="#071a34">
+        <rect x="27.5" y="25" width="5" height="9"/><rect x="47.5" y="34" width="5" height="9"/>
+        <rect x="67.5" y="25" width="5" height="9"/><rect x="87.5" y="25" width="5" height="9"/>
+      </g>
+      <use href="#kef" x="17" y="62" width="86" height="35.9" fill="#fff"/>
+    </symbol>
+
+    <!-- 3. Circuit / wiring-diagram monoline -->
+    <symbol id="c3" viewBox="0 0 146 70">
+      <g fill="none" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 6V62M8 38 36 10M17 29 36 58"/>
+        <path d="M80 10H54V62H80M54 36H76"/>
+        <path d="M100 62V10H128M100 36H122"/>
+      </g>
+      <g style="fill:var(--hole);stroke:var(--accent)" stroke-width="3">
+        <circle cx="38" cy="8" r="5"/><circle cx="38" cy="60" r="5"/>
+        <circle cx="84" cy="10" r="5"/><circle cx="80" cy="36" r="5"/><circle cx="84" cy="62" r="5"/>
+        <circle cx="132" cy="10" r="5"/><circle cx="126" cy="36" r="5"/>
+      </g>
+    </symbol>
+
+    <!-- 5. Power KEF: E's middle stroke is a bolt -->
+    <symbol id="c5" viewBox="0 0 134 56">
+      <g style="fill:var(--ink)">
+        <use href="#k"/><use href="#f"/>
+        <rect x="55" y="0" width="12" height="56"/>
+        <rect x="55" y="0" width="34" height="12"/>
+        <rect x="55" y="44" width="34" height="12"/>
+      </g>
+      <polygon style="fill:var(--accent)" points="64,31.8 64,20.6 76,25.4 76,19 96,33.4 81.6,30.2 81.6,36.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <h1>KEF logo, round 2</h1>
+  <p>The panel enclosure as the main logo, with a matching seal badge for marketing.</p>
+</header>
+
+<main>
+
+<!-- ============ ROUND 2: MAIN LOGO ============ -->
+<section class="concept">
+  <h2><b>A</b> Main logo: panel enclosure</h2>
+  <p>For the website header and footer, the favicon, letterheads, quotes and drawings. On dark backgrounds it gets a thin light-blue edge so it doesn't disappear into the navy. Very small sizes use a simplified version with four larger breakers and no lamps, so it stays crisp in a browser tab.</p>
+  <div class="row r2">
+    <div class="tile light"><svg class="mark sq" viewBox="0 0 120 120"><use href="#c2"/></svg></div>
+    <div class="tile dark"><svg class="mark sq" viewBox="0 0 120 120"><use href="#c2"/></svg></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 120 120"><use href="#c2s"/></svg>
+      <svg width="32" height="32" viewBox="0 0 120 120"><use href="#c2s"/></svg>
+      <svg width="16" height="16" viewBox="0 0 120 120"><use href="#c2s"/></svg>
+    </div><small>Favicon version · 64 · 32 · 16 px</small></div>
+  </div>
+
+  <p class="ctx-label">How it looks on your site</p>
+  <div class="mock-header">
+    <div class="mock-brand"><svg viewBox="0 0 120 120"><use href="#c2"/></svg><span>Keerthi Engineers Fabricators</span></div>
+    <nav><a class="on">Home</a><a>About</a><a>Products</a><a>Manufacturing</a><a>Projects</a><a>Contact</a></nav>
+  </div>
+  <div class="mock-footer dark">
+    <div class="mock-brand"><svg viewBox="0 0 120 120"><use href="#c2"/></svg><span>Keerthi Engineers Fabricators</span></div>
+    <p>Engineering quality. Building trust.</p>
+  </div>
+</section>
+
+<!-- ============ ROUND 2: BADGE ============ -->
+<section class="concept">
+  <h2><b>B</b> Marketing badge: pick a centre</h2>
+  <p>The same seal with two different centres. <strong>B1</strong> puts the panel enclosure inside, so the badge and the main logo look like one family. <strong>B2</strong> is the original badge you picked, with the busbar KEF in the centre.</p>
+  <div class="pair">
+    <div>
+      <h3>B1 · Panel centre <em>MATCHES MAIN LOGO</em></h3>
+      <div class="duo">
+        <div class="tile light"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4p"/></svg></div>
+        <div class="tile dark"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4p"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <h3>B2 · Busbar centre</h3>
+      <div class="duo">
+        <div class="tile light"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4"/></svg></div>
+        <div class="tile dark"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<details class="round1">
+<summary>Round 1: all five original concepts</summary>
+
+<!-- ============ 1 ============ -->
+<section class="concept">
+  <h2><b>01</b> Busbar E <em>RECOMMENDED</em></h2>
+  <p>The E is drawn as three drilled copper busbars, one per phase (L1 / L2 / L3). Engineers recognise it straight away, and it still reads as KEF. Minimal and confident, and it works for the header, signage and panel nameplates.</p>
+  <div class="row">
+    <div class="tile light"><svg class="mark" viewBox="0 0 134 56"><use href="#c1"/></svg></div>
+    <div class="tile dark"><svg class="mark" viewBox="0 0 134 56"><use href="#c1"/></svg></div>
+    <div class="tile light"><div class="lockup"><svg viewBox="0 0 134 56"><use href="#c1"/></svg><i class="div"></i><div><strong>Keerthi Engineers Fabricators</strong><span>Electrical Control Panels</span></div></div></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c1" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+      <svg width="32" height="32" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c1" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+      <svg width="16" height="16" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c1" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+    </div><small>64 · 32 · 16 px</small></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="concept">
+  <h2><b>02</b> Panel enclosure</h2>
+  <p>A simplified cabinet door: a row of MCBs on a DIN rail, the KEF name and three pilot lamps. It's the most literal option (a clean, flat version of your current logo) and shows what you build at a glance.</p>
+  <div class="row">
+    <div class="tile light"><svg class="mark sq" viewBox="0 0 120 120"><use href="#c2"/></svg></div>
+    <div class="tile dark"><svg class="mark sq" viewBox="0 0 120 120"><use href="#c2"/></svg></div>
+    <div class="tile light"><div class="lockup"><svg viewBox="0 0 120 120"><use href="#c2"/></svg><div><strong>Keerthi Engineers Fabricators</strong><span>Electrical Control Panels</span></div></div></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 120 120"><use href="#c2"/></svg>
+      <svg width="32" height="32" viewBox="0 0 120 120"><use href="#c2"/></svg>
+      <svg width="16" height="16" viewBox="0 0 120 120"><use href="#c2"/></svg>
+    </div><small>64 · 32 · 16 px</small></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="concept">
+  <h2><b>03</b> Wiring diagram</h2>
+  <p>KEF drawn as single-line wiring, with open terminal points at every stroke end, like a control schematic. It's the lightest and most technical option, and looks good on drawings, datasheets and the website header.</p>
+  <div class="row">
+    <div class="tile light"><svg class="mark" viewBox="0 0 146 70"><use href="#c3"/></svg></div>
+    <div class="tile dark"><svg class="mark" viewBox="0 0 146 70"><use href="#c3"/></svg></div>
+    <div class="tile light"><div class="lockup"><svg viewBox="0 0 146 70"><use href="#c3"/></svg><i class="div"></i><div><strong>Keerthi Engineers Fabricators</strong><span>Electrical Control Panels</span></div></div></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c3" x="12" y="47.4" width="136" height="65.2" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+      <svg width="32" height="32" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c3" x="12" y="47.4" width="136" height="65.2" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+      <svg width="16" height="16" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c3" x="12" y="47.4" width="136" height="65.2" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+    </div><small>64 · 32 · 16 px</small></div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="concept">
+  <h2><b>04</b> Seal badge</h2>
+  <p>A round seal with the full company name and what you do around the edge, and the busbar KEF in the centre. Built for marketing: stickers, panel nameplates, letterheads, social media profile pictures and trade-show banners.</p>
+  <div class="row">
+    <div class="tile light"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4"/></svg></div>
+    <div class="tile dark"><svg class="mark sq" viewBox="0 0 200 200"><use href="#c4"/></svg></div>
+    <div class="tile light"><div class="lockup"><svg viewBox="0 0 200 200"><use href="#c4"/></svg><div><strong>Keerthi Engineers Fabricators</strong><span>Electrical Control Panels</span></div></div></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 200 200"><use href="#c4"/></svg>
+      <svg width="32" height="32" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#071a34"/><use href="#c1" x="20" y="57" width="120" height="50.1" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+      <svg width="16" height="16" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#071a34"/><use href="#c1" x="20" y="57" width="120" height="50.1" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/></svg>
+    </div><small>64 · 32 · 16 px</small></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="concept">
+  <h2><b>05</b> Power E</h2>
+  <p>A solid, heavy KEF where the middle stroke of the E is a lightning bolt. It's the most marketing-led option: it says "electrical" instantly, even to people who aren't engineers.</p>
+  <div class="row">
+    <div class="tile light"><svg class="mark" viewBox="0 0 134 56"><use href="#c5"/></svg></div>
+    <div class="tile dark"><svg class="mark" viewBox="0 0 134 56"><use href="#c5"/></svg></div>
+    <div class="tile light"><div class="lockup"><svg viewBox="0 0 134 56"><use href="#c5"/></svg><i class="div"></i><div><strong>Keerthi Engineers Fabricators</strong><span>Electrical Control Panels</span></div></div></div>
+    <div class="tile fav"><div>
+      <svg width="64" height="64" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c5" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4"/></svg>
+      <svg width="32" height="32" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c5" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4"/></svg>
+      <svg width="16" height="16" viewBox="0 0 160 160"><rect width="160" height="160" rx="30" fill="#071a34"/><use href="#c5" x="15" y="52" width="130" height="54.3" style="--ink:#fff;--accent:#7eb7f4"/></svg>
+    </div><small>64 · 32 · 16 px</small></div>
+  </div>
+</section>
+</details>
+
+</main>
+
+<!-- Badge symbol (defined last so it can reference #c1) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arcTop" d="M22 100A78 78 0 0 1 178 100"/>
+    <path id="arcBot" d="M14 100A86 86 0 0 0 186 100"/>
+    <!-- Shared seal: navy disc, two rings, company name and service around the edge -->
+    <g id="badgeRing">
+      <circle cx="100" cy="100" r="97" fill="#071a34" style="stroke:var(--edge,none)" stroke-width="2"/>
+      <circle cx="100" cy="100" r="91" fill="none" stroke="#2672ce" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#2672ce" stroke-width="1.5"/>
+      <g fill="#fff" font-family="Poppins,Arial,sans-serif" font-weight="600" font-size="9.6" letter-spacing="1.1">
+        <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">KEERTHI ENGINEERS FABRICATORS</textPath></text>
+        <text fill="#7eb7f4"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">ELECTRICAL CONTROL PANELS</textPath></text>
+      </g>
+      <circle cx="18" cy="100" r="2.6" fill="#7eb7f4"/><circle cx="182" cy="100" r="2.6" fill="#7eb7f4"/>
+    </g>
+
+    <!-- 4. Seal with busbar KEF centre -->
+    <symbol id="c4" viewBox="0 0 200 200">
+      <use href="#badgeRing"/>
+      <use href="#c1" x="54" y="81" width="92" height="38.4" style="--ink:#fff;--accent:#7eb7f4;--hole:#071a34"/>
+    </symbol>
+
+    <!-- 4b. Seal with the panel enclosure centre (matches the main logo) -->
+    <symbol id="c4p" viewBox="0 0 200 200">
+      <use href="#badgeRing"/>
+      <use href="#panelInner" transform="translate(53 53) scale(.783)"/>
+    </symbol>
+  </defs>
+</svg>
+</body>
+</html>

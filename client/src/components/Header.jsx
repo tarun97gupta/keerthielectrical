@@ -1,0 +1,147 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, BadgeCheck, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
+import { useApi } from '../hooks/useApi.js';
+import { company, navLinks } from '../data/site.js';
+
+function MegaMenu({ categories, products }) {
+  return (
+    <div className="mega" role="region" aria-label="Product categories">
+      <div className="mega__inner">
+        <div className="mega__grid">
+          {categories.map((category) => (
+            <Link key={category.id} className="mega__item" to={`/products?category=${category.id}`} viewTransition>
+              <img src={category.image} alt="" loading="lazy" />
+              <span>
+                <b>{category.label}</b>
+                <small>{category.description}</small>
+                <em>{products.filter((p) => p.category === category.id).length} products</em>
+              </span>
+            </Link>
+          ))}
+        </div>
+        <Link className="mega__feature" to="/contact" viewTransition>
+          <span className="eyebrow">Custom requirement?</span>
+          <b>We fabricate to your drawings.</b>
+          <span className="mega__feature-link">
+            Talk to an engineer <ArrowUpRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [megaSuppressed, setMegaSuppressed] = useState(false);
+  const location = useLocation();
+  const { data } = useApi('/products');
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [location.pathname, location.search]);
+
+  useEffect(() => {
+    document.body.classList.toggle('no-scroll', open);
+    if (!open) return;
+    const onKey = (event) => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  return (
+    <>
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <span className="topbar__note">
+            <BadgeCheck size={14} aria-hidden="true" /> ISO 9001:2015 certified manufacturer · Pan-India delivery
+          </span>
+          <div className="topbar__links">
+            <a href={`mailto:${company.email}`}>
+              <Mail size={14} aria-hidden="true" /> {company.email}
+            </a>
+            <a href={company.phoneHref}>
+              <Phone size={14} aria-hidden="true" /> {company.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+        <div className="container nav-wrap">
+          <Link className="brand" to="/" aria-label={`${company.name} home`} viewTransition>
+            <img src="/assets/kef-logo.png" alt="" width="44" height="48" />
+            <span>
+              <b>{company.name}</b>
+              <small>Panels · Poles · Structures</small>
+            </span>
+          </Link>
+
+          <nav id="primary-nav" className="nav-links" aria-label="Primary navigation">
+            {navLinks.map((link) =>
+              link.mega && data?.categories?.length ? (
+                <div
+                  key={link.to}
+                  className={`nav-item nav-item--mega ${megaSuppressed ? 'is-suppressed' : ''}`}
+                  onClick={() => setMegaSuppressed(true)}
+                  onMouseLeave={() => setMegaSuppressed(false)}
+                  onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setMegaSuppressed(false)}
+                >
+                  <NavLink to={link.to} viewTransition>
+                    {link.label}
+                    <ChevronDown size={15} aria-hidden="true" className="nav-item__chevron" />
+                  </NavLink>
+                  <MegaMenu categories={data.categories} products={data.products} />
+                </div>
+              ) : (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={link.to === '/' ? 'nav-links__home' : undefined}
+                  viewTransition
+                >
+                  {link.label}
+                </NavLink>
+              ),
+            )}
+            <div className="nav-links__contact">
+              <Link className="button button--block" to="/contact" viewTransition>
+                Request a quote <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <a href={company.phoneHref}>
+                <Phone size={16} aria-hidden="true" /> {company.phone}
+              </a>
+              <a href={`mailto:${company.email}`}>
+                <Mail size={16} aria-hidden="true" /> {company.email}
+              </a>
+            </div>
+          </nav>
+
+          <div className="nav-actions">
+            <Link className="button button--small" to="/contact" viewTransition>
+              Request a quote <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="primary-nav"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className={`nav-backdrop ${open ? 'is-visible' : ''}`} onClick={() => setOpen(false)} aria-hidden="true" />
+    </>
+  );
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Keerthi Electrical Enterprises",
+  "short_name": "KEE",
+  "description": "Electrical panels, poles, enclosures and engineered steel structures — fabricated in Hyderabad, delivered across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfcfe",
+  "theme_color": "#06142b",
+  "icons": [{ "src": "/assets/kef-logo.png", "type": "image/png", "sizes": "any" }]
+}
