@@ -43,6 +43,7 @@
   --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
 
   --max: 1240px;
+  --gutter: 24px;
   --header-h: 76px;
   --topbar-h: 38px;
 
@@ -162,8 +163,29 @@ h3 {
 }
 
 .container {
-  width: min(calc(100% - 48px), var(--max));
+  width: min(
+    calc(100% - var(--gutter) * 2 - env(safe-area-inset-left) - env(safe-area-inset-right)),
+    var(--max)
+  );
   margin-inline: auto;
+}
+
+.category-grid > *,
+.bento > *,
+.product-grid > *,
+.project-grid > *,
+.industry-grid > *,
+.partner-grid > *,
+.feature-grid > *,
+.cert-grid > *,
+.resource-grid > *,
+.standard-cards > *,
+.two-col > *,
+.contact-grid > *,
+.product-detail > *,
+.faq-layout > *,
+.hero__layout > * {
+  min-width: 0;
 }
 
 .sr-only {
@@ -491,15 +513,32 @@ h3 {
 }
 
 @media (max-width: 680px) {
+  :root {
+    --gutter: 16px;
+  }
+
   body {
     font-size: 16px;
   }
 
-  .container {
-    width: min(calc(100% - 32px), var(--max));
+  h1 {
+    font-size: clamp(2rem, 7.4vw, 2.45rem);
   }
 
   .button--lg {
     padding: 15px 22px;
+  }
+}
+
+@media (max-width: 460px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions .button {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

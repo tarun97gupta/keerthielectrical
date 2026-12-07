@@ -38,7 +38,8 @@ function Hero() {
       <div className="container hero__layout">
         <div className="hero__copy">
           <p className="hero__badge hero-reveal">
-            <span className="pulse-dot" aria-hidden="true" /> Electrical panels · Poles · Structures
+            <span className="pulse-dot" aria-hidden="true" />
+            <span>Electrical panels · Poles · Structures</span>
           </p>
           <h1 className="hero-title hero-reveal">
             Engineering solutions that power <span className="text-gradient">India’s infrastructure.</span>
