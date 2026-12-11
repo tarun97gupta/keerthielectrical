@@ -261,7 +261,8 @@ export default function Header() {
                     key={link.to}
                     className={`nav-item nav-item--mega ${megaDismissed ? 'is-dismissed' : ''}`}
                     onClick={(event) => {
-                      if (event.target.closest('.nav-expand, .nav-sub')) return;
+                      if (event.target.closest('.nav-sub')) return;
+                      if (window.matchMedia('(max-width: 1240px)').matches) return;
                       setMegaDismissed(true);
                       releasePointerFocus(event.currentTarget);
                     }}
@@ -271,20 +272,21 @@ export default function Header() {
                     }}
                   >
                     <div className="nav-row">
-                      <NavLink to={link.to} viewTransition>
+                      <NavLink className="nav-row__link" to={link.to} viewTransition>
                         <LinkIcon to={link.to} />
                         <span className="nav-link__label">{link.label}</span>
                         <ChevronDown size={15} aria-hidden="true" className="nav-item__chevron" />
                       </NavLink>
                       <button
                         type="button"
-                        className="nav-expand"
+                        className={`nav-row__toggle${location.pathname.startsWith('/products') ? ' active' : ''}`}
                         aria-expanded={productsOpen}
                         aria-controls="mobile-product-cats"
                         onClick={() => setProductsOpen((value) => !value)}
                       >
-                        <ChevronDown size={18} aria-hidden="true" />
-                        <span className="sr-only">{productsOpen ? 'Hide product categories' : 'Show product categories'}</span>
+                        <LinkIcon to={link.to} />
+                        <span className="nav-link__label">{link.label}</span>
+                        <ChevronDown size={18} aria-hidden="true" className="nav-item__chevron" />
                       </button>
                     </div>
                     <MegaMenu categories={data.categories} products={data.products} />
@@ -332,37 +334,25 @@ export default function Header() {
             </div>
 
             <div className="nav-links__contact">
-              <button type="button" className="button button--block" onClick={requestQuote}>
-                Request a quote <ArrowRight size={16} aria-hidden="true" />
+              <button type="button" className="button drawer-quote" onClick={requestQuote}>
+                Request a quote <ArrowRight size={15} aria-hidden="true" />
               </button>
               <div className="drawer-actions">
-                <a className="drawer-action" href={company.phoneHref}>
-                  <span className="drawer-action__icon">
-                    <Phone size={16} aria-hidden="true" />
-                  </span>
-                  <span className="drawer-action__text">
-                    <small>Call</small>
-                    <b>{company.phone}</b>
-                  </span>
+                <a className="drawer-action" href={company.phoneHref} aria-label={`Call ${company.phone}`}>
+                  <Phone size={18} aria-hidden="true" />
                 </a>
-                <a className="drawer-action" href={`mailto:${company.email}`}>
-                  <span className="drawer-action__icon">
-                    <Mail size={16} aria-hidden="true" />
-                  </span>
-                  <span className="drawer-action__text">
-                    <small>Email</small>
-                    <b>{company.email}</b>
-                  </span>
+                <a className="drawer-action" href={`mailto:${company.email}`} aria-label={`Email ${company.email}`}>
+                  <Mail size={18} aria-hidden="true" />
                 </a>
                 {whatsapp && (
-                  <a className="drawer-action" href={whatsapp} target="_blank" rel="noopener noreferrer">
-                    <span className="drawer-action__icon drawer-action__icon--whatsapp">
-                      <WhatsAppIcon size={16} />
-                    </span>
-                    <span className="drawer-action__text">
-                      <small>WhatsApp</small>
-                      <b>Chat with the team</b>
-                    </span>
+                  <a
+                    className="drawer-action drawer-action--whatsapp"
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Chat on WhatsApp"
+                  >
+                    <WhatsAppIcon size={18} />
                   </a>
                 )}
               </div>
