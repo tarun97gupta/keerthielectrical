@@ -123,7 +123,15 @@ export default function Footer() {
           <small>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </small>
-          <small>Designed &amp; manufactured in Hyderabad, India</small>
+          <a
+            className="footer__credit"
+            href="https://www.xenexo.in"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/assets/xenexo-logo.png" alt="" width="28" height="28" />
+            <span>Designed and Developed by Xenexo Technologies, Hyderabad</span>
+          </a>
         </div>
       </div>
     </footer>
