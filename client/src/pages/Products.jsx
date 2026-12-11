@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
+import CategoryRail from '../components/CategoryRail.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import PageHero from '../components/PageHero.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -47,7 +48,13 @@ export default function Products() {
     });
   }, [data, category, query]);
 
-  const countFor = (id) => (data ? data.products.filter((p) => id === 'all' || p.category === id).length : 0);
+  const railItems = useMemo(() => {
+    const countFor = (id) => (data ? data.products.filter((product) => id === 'all' || product.category === id).length : undefined);
+    return [
+      { id: 'all', label: 'All products', count: countFor('all') },
+      ...categories.map((item) => ({ id: item.id, label: item.label, count: countFor(item.id) })),
+    ];
+  }, [categories, data]);
 
   return (
     <>
@@ -83,21 +90,7 @@ export default function Products() {
           </Reveal>
 
           <div className="filter-bar">
-            <div className="filter-tabs" role="tablist" aria-label="Filter products by category">
-              {[{ id: 'all', label: 'All products' }, ...categories].map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={category === c.id}
-                  className={category === c.id ? 'is-active' : ''}
-                  onClick={() => setParam('category', c.id)}
-                >
-                  {c.label}
-                  {data && <span className="filter-tabs__count">{countFor(c.id)}</span>}
-                </button>
-              ))}
-            </div>
+            <CategoryRail items={railItems} activeId={category} onSelect={(id) => setParam('category', id)} />
             <label className="search-field">
               <Search size={18} aria-hidden="true" />
               <span className="sr-only">Search products</span>
