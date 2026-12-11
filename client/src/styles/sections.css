@@ -12,9 +12,9 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(50% 60% at 85% 20%, rgba(29, 100, 216, 0.4), transparent 70%),
-    radial-gradient(40% 50% at 10% 90%, rgba(246, 181, 25, 0.12), transparent 70%),
-    linear-gradient(180deg, #06142b 0%, #030b1a 100%);
+    radial-gradient(58% 75% at 92% 12%, rgba(0, 180, 230, 0.72), transparent 62%),
+    radial-gradient(42% 55% at 8% 92%, rgba(248, 108, 7, 0.16), transparent 68%),
+    linear-gradient(105deg, var(--navy-950) 0%, #0a6288 46%, var(--navy) 100%);
 }
 
 .hero__backdrop::after {
@@ -22,8 +22,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(127, 180, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(127, 180, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(122, 220, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(122, 220, 244, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse at 30% 40%, black 20%, transparent 75%);
 }
@@ -44,9 +44,9 @@
   gap: 10px;
   margin-bottom: 16px;
   padding: 7px 15px 7px 12px;
-  border: 1px solid rgba(127, 180, 255, 0.3);
+  border: 1px solid rgba(122, 220, 244, 0.3);
   border-radius: 999px;
-  background: rgba(14, 42, 82, 0.5);
+  background: rgba(10, 98, 136, 0.5);
   backdrop-filter: blur(8px);
   color: var(--blue-100);
   font-size: 0.82rem;
@@ -154,7 +154,7 @@
 .hero__card--stat strong {
   font: 800 2.2rem/1 var(--font-display);
   letter-spacing: -0.04em;
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .hero__card--stat span {
@@ -187,7 +187,7 @@
 
 .hero__standards {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(3, 11, 26, 0.6);
+  background: rgba(4, 48, 67, 0.6);
 }
 
 .standards__grid {
@@ -226,7 +226,7 @@
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: rgba(127, 180, 255, 0.1);
+  background: rgba(122, 220, 244, 0.1);
   color: var(--accent);
 }
 
@@ -400,8 +400,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 12% 50%, rgba(29, 100, 216, 0.35), transparent 40%),
-    radial-gradient(circle at 90% 50%, rgba(246, 181, 25, 0.12), transparent 40%);
+    radial-gradient(circle at 12% 50%, rgba(7, 190, 230, 0.35), transparent 40%),
+    radial-gradient(circle at 90% 50%, rgba(248, 108, 7, 0.12), transparent 40%);
 }
 
 .stats-band__grid {
@@ -435,7 +435,7 @@
 .stats-band__grid span {
   display: block;
   margin-top: 6px;
-  color: #b4c6de;
+  color: #f4fbfe;
   font-size: 0.92rem;
 }
 
@@ -514,7 +514,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(3, 11, 26, 0.05) 20%, rgba(3, 11, 26, 0.88) 75%);
+  background: linear-gradient(180deg, rgba(4, 48, 67, 0.05) 20%, rgba(4, 48, 67, 0.88) 75%);
   transition: background 0.4s;
 }
 
@@ -523,7 +523,7 @@
 }
 
 .category-card:hover::before {
-  background: linear-gradient(180deg, rgba(10, 31, 63, 0.25) 0%, rgba(3, 11, 26, 0.94) 70%);
+  background: linear-gradient(180deg, rgba(2, 119, 192, 0.25) 0%, rgba(4, 48, 67, 0.94) 70%);
 }
 
 .category-card__count {
@@ -532,7 +532,7 @@
   padding: 4px 11px;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--navy-950);
+  color: var(--ink);
   font-size: 0.74rem;
   font-weight: 700;
 }
@@ -650,7 +650,7 @@
   place-items: center;
   border-radius: 14px;
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .bento__card--image {
@@ -679,7 +679,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(3, 11, 26, 0) 30%, rgba(3, 11, 26, 0.9) 85%);
+  background: linear-gradient(180deg, rgba(4, 48, 67, 0) 30%, rgba(4, 48, 67, 0.9) 85%);
 }
 
 .bento__card--image h3 {
@@ -693,7 +693,7 @@
 
 .bento__card--image .bento__icon {
   background: var(--accent);
-  color: var(--navy-950);
+  color: var(--ink);
 }
 
 @media (max-width: 1000px) {
@@ -738,7 +738,7 @@
   left: 28px;
   right: 28px;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), rgba(127, 180, 255, 0.2));
+  background: linear-gradient(90deg, var(--accent), rgba(122, 220, 244, 0.2));
 }
 
 .timeline__step {
@@ -753,11 +753,11 @@
   display: grid;
   place-items: center;
   margin-bottom: 16px;
-  border: 1px solid rgba(127, 180, 255, 0.35);
+  border: 1px solid rgba(122, 220, 244, 0.35);
   border-radius: 16px;
   background: var(--navy-800);
   color: var(--accent);
-  box-shadow: 0 0 0 8px rgba(10, 31, 63, 0.9);
+  box-shadow: 0 0 0 8px rgba(2, 119, 192, 0.9);
 }
 
 .timeline__num {
@@ -775,7 +775,7 @@
 
 .timeline__step p {
   margin: 0;
-  color: #b4c6de;
+  color: #f4fbfe;
   font-size: 0.95rem;
 }
 
@@ -792,7 +792,7 @@
     right: auto;
     width: 2px;
     height: auto;
-    background: linear-gradient(180deg, var(--accent), rgba(127, 180, 255, 0.2));
+    background: linear-gradient(180deg, var(--accent), rgba(122, 220, 244, 0.2));
   }
 
   .timeline__step {
@@ -855,7 +855,7 @@
   border: 4px solid #fff;
   border-radius: 14px;
   background: var(--gradient-brand);
-  color: #fff;
+  color: var(--ink);
 }
 
 .industry-card p {
@@ -910,7 +910,7 @@
   width: 480px;
   height: 480px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(246, 181, 25, 0.22), transparent 65%);
+  background: radial-gradient(circle, rgba(248, 108, 7, 0.22), transparent 65%);
 }
 
 .cta__card::after {
@@ -919,8 +919,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(127, 180, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(127, 180, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(122, 220, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(122, 220, 244, 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(270deg, black, transparent 60%);
 }
@@ -938,7 +938,7 @@
 }
 
 .cta__copy p:not(.eyebrow) {
-  color: #b4c6de;
+  color: #f4fbfe;
   margin: 0;
   max-width: 540px;
 }
@@ -1041,7 +1041,7 @@
 
 .image-stack__badge strong {
   font: 800 2.1rem/1 var(--font-display);
-  color: var(--blue);
+  color: var(--blue-700);
   letter-spacing: -0.04em;
 }
 
@@ -1105,7 +1105,7 @@
   margin-bottom: 12px;
   border-radius: 14px;
   background: var(--accent-50);
-  color: #a86f00;
+  color: #c44700;
 }
 
 .partner-card p {
@@ -1147,8 +1147,8 @@
   margin-bottom: 14px;
   border-radius: 16px;
   background: var(--gradient-brand);
-  color: #fff;
-  box-shadow: 0 10px 22px -6px rgba(29, 100, 216, 0.45);
+  color: var(--ink);
+  box-shadow: 0 10px 22px -6px rgba(0, 180, 230, 0.45);
 }
 
 .feature-card__num {
@@ -1183,7 +1183,7 @@
   display: block;
   margin-bottom: 8px;
   font: 800 1.9rem/1 var(--font-display);
-  color: var(--blue);
+  color: var(--blue-700);
   letter-spacing: -0.03em;
 }
 
@@ -1328,7 +1328,7 @@
   margin-bottom: 10px;
   border-radius: 13px;
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .standard-card b {
@@ -1380,7 +1380,7 @@
 /* ---------- Product page ---------- */
 .product-stage {
   background:
-    radial-gradient(880px 420px at 100% -20%, rgba(29, 100, 216, 0.09), transparent 58%),
+    radial-gradient(880px 420px at 100% -20%, rgba(7, 190, 230, 0.09), transparent 58%),
     var(--ground);
   padding: clamp(28px, 4vw, 48px) 0 clamp(32px, 4vw, 44px);
   border-bottom: 1px solid var(--line);
@@ -1420,7 +1420,7 @@
 
 .product-kicker {
   margin: 0 0 8px;
-  color: var(--blue);
+  color: var(--blue-700);
   font: 700 0.78rem var(--font-display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1672,7 +1672,7 @@ html:has(.product-nav) {
 .deliver-steps span {
   display: block;
   margin-bottom: 10px;
-  color: var(--blue);
+  color: var(--blue-700);
   font: 800 0.82rem var(--font-display);
   letter-spacing: 0.06em;
 }
@@ -1764,7 +1764,7 @@ html:has(.product-nav) {
 
 .assurance-row svg {
   flex: none;
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .product-pager-wrap {
@@ -1912,7 +1912,7 @@ html:has(.product-nav) {
   place-items: center;
   border-radius: 12px;
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .contact-list li span:not(.contact-list__icon) {
@@ -1934,7 +1934,7 @@ html:has(.product-nav) {
 }
 
 .contact-list a:hover {
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .contact-note {
@@ -1961,7 +1961,7 @@ html:has(.product-nav) {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  color: #b4c6de;
+  color: #f4fbfe;
   font-size: 0.94rem;
 }
 
@@ -1973,7 +1973,7 @@ html:has(.product-nav) {
   place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--navy-950);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.85rem;
 }
@@ -2035,7 +2035,7 @@ html:has(.product-nav) {
 /* ---------- 404 ---------- */
 .not-found {
   padding: clamp(56px, 8vw, 88px) 0;
-  background: radial-gradient(circle at 80% 20%, rgba(29, 100, 216, 0.12), transparent 45%), var(--paper);
+  background: radial-gradient(circle at 80% 20%, rgba(7, 190, 230, 0.12), transparent 45%), var(--paper);
 }
 
 .not-found__icon {
@@ -2046,7 +2046,7 @@ html:has(.product-nav) {
   margin-bottom: 16px;
   border-radius: 22px;
   background: var(--accent-50);
-  color: #a86f00;
+  color: #c44700;
 }
 
 .not-found p:not(.eyebrow) {

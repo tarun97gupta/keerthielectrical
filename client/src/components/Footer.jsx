@@ -20,12 +20,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <Link className="brand brand--footer" to="/" viewTransition>
-            <img src="/assets/kef-logo.png" alt="" width="44" height="48" />
-            <span>
-              <b>{company.name}</b>
-              <small>{company.tagline}</small>
-            </span>
+          <Link className="brand brand--footer" to="/" aria-label={company.name} viewTransition>
+            <img src="/assets/kee-logo.png" alt="" width="201" height="72" />
           </Link>
           <p>{company.description}</p>
           <ul className="footer__badges" aria-label="Standards">

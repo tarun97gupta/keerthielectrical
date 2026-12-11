@@ -1,34 +1,35 @@
 :root {
-  /* Brand palette — navy & electric blue from the KEE logo, amber as the "energy" accent */
-  --navy-950: #030b1a;
-  --navy-900: #06142b;
-  --navy: #0a1f3f;
-  --navy-800: #0e2a52;
-  --navy-700: #133768;
-  --blue: #1d64d8;
-  --blue-600: #1a56bd;
-  --blue-700: #174a9f;
-  --blue-300: #7fb4ff;
-  --blue-200: #a9cbff;
-  --blue-100: #d6e6ff;
-  --blue-50: #eef4ff;
-  --accent: #f6b519;
-  --accent-600: #e5a50a;
-  --accent-50: #fff7e0;
-  --ink: #0b1526;
-  --body: #3d4a5f;
-  --muted: #5d6a7e;
-  --line: #e3e8f0;
-  --line-strong: #cbd5e1;
-  --ground: #f2f5fa;
-  --paper: #fbfcfe;
+  /* Brand palette — logo cyan for fills, deep logo blue for large dark sections */
+  --navy-950: #043043;
+  --navy-900: #05374d;
+  --navy: #0277c0;
+  --navy-800: #026494;
+  --navy-700: #0280b4;
+  /* Logo blue: bright cyan face of the KEE bars, with the mid-bar blue for text */
+  --blue: #00b4e6;
+  --blue-600: #0095c8;
+  --blue-700: #0277c0;
+  --blue-300: #4fd6f7;
+  --blue-200: #8ae6fb;
+  --blue-100: #c8f4fd;
+  --blue-50: #e8fbfe;
+  --accent: #f86c07;
+  --accent-600: #d13f00;
+  --accent-50: #fff1e6;
+  --ink: #071428;
+  --body: #3a4b63;
+  --muted: #5c6d84;
+  --line: #e1e8f0;
+  --line-strong: #c5d2e0;
+  --ground: #f3f7fb;
+  --paper: #f7fafc;
   --white: #fff;
   --success: #0f8a5f;
   --danger: #c63a3a;
   --whatsapp: #25d366;
 
-  --gradient-brand: linear-gradient(135deg, #0e2a52 0%, #1d64d8 100%);
-  --gradient-dark: radial-gradient(120% 120% at 100% 0%, #133768 0%, #0a1f3f 45%, #06142b 100%);
+  --gradient-brand: linear-gradient(135deg, #0094c8 0%, #00b4e6 54%, #3fd4f6 100%);
+  --gradient-dark: radial-gradient(110% 130% at 100% 0%, #0277c0 0%, #0a6288 36%, #043043 70%);
 
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -44,7 +45,7 @@
 
   --max: 1240px;
   --gutter: 24px;
-  --header-h: 76px;
+  --header-h: 88px;
   --topbar-h: 38px;
 
   color-scheme: light;
@@ -161,7 +162,7 @@ h3 {
 
 ::selection {
   background: var(--blue);
-  color: #fff;
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -230,7 +231,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--blue);
+  color: var(--blue-700);
   font: 700 0.75rem var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -266,20 +267,20 @@ h3 {
   gap: 9px;
   background: var(--gradient-brand);
   border: 1px solid transparent;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
   font: 600 0.95rem/1.2 var(--font-body);
   letter-spacing: -0.005em;
   padding: 13px 22px;
   border-radius: 999px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 18px -6px rgba(14, 42, 82, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 18px -6px rgba(0, 150, 200, 0.45);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s, color 0.2s, border-color 0.2s;
   white-space: nowrap;
 }
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 14px 26px -8px rgba(14, 42, 82, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 14px 26px -8px rgba(0, 150, 200, 0.55);
 }
 
 .button:active {
@@ -317,18 +318,19 @@ h3 {
 
 .button--accent {
   background: var(--accent);
-  color: var(--navy-950);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 24px -8px rgba(246, 181, 25, 0.6);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 10px 24px -8px rgba(248, 108, 7, 0.55);
 }
 
 .button--accent:hover {
-  background: #ffc331;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 16px 30px -8px rgba(246, 181, 25, 0.7);
+  background: #ff8524;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 16px 30px -8px rgba(248, 108, 7, 0.6);
 }
 
 .button--ghost {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(203, 220, 240, 0.35);
+  color: #fff;
   box-shadow: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -370,7 +372,6 @@ h3 {
 
 .text-link:hover {
   gap: 12px;
-  color: var(--blue);
 }
 
 .text-link--light {

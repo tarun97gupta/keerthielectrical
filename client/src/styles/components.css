@@ -45,13 +45,13 @@
   place-items: center;
   border-radius: 14px;
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-700);
   transition: background 0.35s, color 0.35s, transform 0.35s var(--ease);
 }
 
 .product-card:hover .product-card__icon {
   background: var(--gradient-brand);
-  color: #fff;
+  color: var(--ink);
   transform: rotate(-6deg);
 }
 
@@ -154,7 +154,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--accent-50);
-  color: #7a4f00;
+  color: #c44700;
   flex: none;
   font-weight: 600;
   font-size: 0.86rem;
@@ -165,7 +165,7 @@
 
 .product-card__quote:hover {
   background: var(--accent);
-  color: var(--navy-950);
+  color: var(--ink);
 }
 
 @media (max-width: 1040px) {
@@ -300,7 +300,7 @@
   outline: none;
   background: #fff;
   border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(29, 100, 216, 0.14);
+  box-shadow: 0 0 0 4px rgba(0, 180, 230, 0.14);
 }
 
 .search-field button {
@@ -505,7 +505,7 @@
   max-width: calc(100% - 28px);
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(3, 11, 26, 0.6);
+  background: rgba(4, 48, 67, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #f3f8ff;
@@ -594,7 +594,7 @@
   display: grid;
   place-items: center;
   padding: 60px 80px;
-  background: rgba(3, 11, 26, 0.92);
+  background: rgba(4, 48, 67, 0.92);
   backdrop-filter: blur(8px);
   animation: hero-in 0.3s var(--ease);
 }
@@ -754,7 +754,7 @@
 }
 
 .testimonial > svg {
-  color: var(--accent);
+  color: var(--accent-600);
 }
 
 .testimonial blockquote {
@@ -915,7 +915,7 @@
   align-items: center;
   gap: 5px;
   margin-bottom: 8px;
-  color: var(--blue);
+  color: var(--blue-700);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -1017,7 +1017,7 @@
   place-items: center;
   border-radius: 12px;
   background: var(--blue-50);
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .resource-card__icon::after {
@@ -1036,7 +1036,7 @@
   font: 700 0.7rem var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .resource-card h3 {
@@ -1174,7 +1174,7 @@
   outline: none;
   border-color: var(--blue);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(29, 100, 216, 0.14);
+  box-shadow: 0 0 0 4px rgba(0, 180, 230, 0.14);
 }
 
 .field [aria-invalid='true'] {
@@ -1272,7 +1272,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(3, 11, 26, 0.62);
+  background: rgba(4, 48, 67, 0.62);
   backdrop-filter: blur(6px);
   touch-action: none;
   animation: quote-modal-in 0.25s var(--ease);
@@ -1486,7 +1486,7 @@
 .faq__item[open] .faq__icon {
   transform: rotate(45deg);
   background: var(--accent);
-  color: var(--navy-950);
+  color: var(--ink);
 }
 
 .faq__item p {
@@ -1562,7 +1562,7 @@
   place-items: center;
   border-radius: 16px;
   background: var(--gradient-brand);
-  color: #fff;
+  color: var(--ink);
 }
 
 .quote-card h3 {
@@ -1606,7 +1606,7 @@
 .quote-card__doc svg {
   flex: none;
   margin-top: 2px;
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .quote-card__doc a {
@@ -1670,7 +1670,7 @@
 }
 
 .empty-state > svg {
-  color: var(--blue);
+  color: var(--blue-700);
 }
 
 .empty-state p {
