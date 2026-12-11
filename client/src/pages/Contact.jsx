@@ -125,7 +125,7 @@ export default function Contact() {
                 initialDetails={initialDetails}
               />
             ) : (
-              <div className="skeleton" style={{ minHeight: 620 }} aria-busy="true" aria-label="Loading form" />
+              <div className="skeleton" style={{ minHeight: 520 }} aria-busy="true" aria-label="Loading form" />
             )}
           </Reveal>
         </div>

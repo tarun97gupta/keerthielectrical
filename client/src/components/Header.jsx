@@ -7,24 +7,36 @@ import { useQuote } from './QuoteModal.jsx';
 
 function MegaMenu({ categories, products }) {
   return (
-    <div className="mega" role="region" aria-label="Product categories">
+    <div className="mega" role="region" aria-label="Products">
       <div className="mega__inner">
-        <div className="mega__grid">
-          {categories.map((category) => (
-            <Link key={category.id} className="mega__item" to={`/products?category=${category.id}`} viewTransition>
-              <img src={category.image} alt="" loading="lazy" />
-              <span>
-                <b>{category.label}</b>
-                <small>{category.description}</small>
-                <em>{products.filter((p) => p.category === category.id).length} products</em>
-              </span>
-            </Link>
-          ))}
+        <div className="mega__catalog">
+          {categories.map((category) => {
+            const items = products.filter((product) => product.category === category.id);
+            return (
+              <div key={category.id} className="mega__col">
+                <Link className="mega__col-title" to={`/products?category=${category.id}`} viewTransition>
+                  {category.label}
+                  <small>View all</small>
+                </Link>
+                <ul>
+                  {items.map((product) => (
+                    <li key={product.id}>
+                      <Link to={`/products/${product.slug}`} viewTransition>
+                        {product.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
-        <Link className="mega__feature" to="/contact" viewTransition>
-          <span className="eyebrow">Custom requirement?</span>
-          <b>We fabricate to your drawings.</b>
-          <span className="mega__feature-link">
+        <Link className="mega__bar" to="/contact" viewTransition>
+          <span>
+            <b>Not on the list?</b>
+            <small>We fabricate to your drawings.</small>
+          </span>
+          <span className="mega__bar-link">
             Talk to an engineer <ArrowUpRight size={16} aria-hidden="true" />
           </span>
         </Link>
@@ -33,10 +45,15 @@ function MegaMenu({ categories, products }) {
   );
 }
 
+function releasePointerFocus(container) {
+  const active = document.activeElement;
+  if (active instanceof HTMLElement && container.contains(active)) active.blur();
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [megaSuppressed, setMegaSuppressed] = useState(false);
+  const [megaDismissed, setMegaDismissed] = useState(false);
   const location = useLocation();
   const { data } = useApi('/products');
   const { openQuote } = useQuote();
@@ -95,10 +112,15 @@ export default function Header() {
               link.mega && data?.categories?.length ? (
                 <div
                   key={link.to}
-                  className={`nav-item nav-item--mega ${megaSuppressed ? 'is-suppressed' : ''}`}
-                  onClick={() => setMegaSuppressed(true)}
-                  onMouseLeave={() => setMegaSuppressed(false)}
-                  onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setMegaSuppressed(false)}
+                  className={`nav-item nav-item--mega ${megaDismissed ? 'is-dismissed' : ''}`}
+                  onClick={(event) => {
+                    setMegaDismissed(true);
+                    releasePointerFocus(event.currentTarget);
+                  }}
+                  onMouseLeave={(event) => {
+                    setMegaDismissed(false);
+                    releasePointerFocus(event.currentTarget);
+                  }}
                 >
                   <NavLink to={link.to} viewTransition>
                     {link.label}

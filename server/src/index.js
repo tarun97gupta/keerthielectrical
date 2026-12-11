@@ -6,6 +6,7 @@ import cors from 'cors';
 import compression from 'compression';
 import { config } from './config.js';
 import { mailEnabled } from './lib/mailer.js';
+import { applySocialMeta } from './lib/socialMeta.js';
 import contentRoutes from './routes/content.js';
 import enquiryRoutes from './routes/enquiries.js';
 import { products } from './data/products.js';
@@ -25,6 +26,8 @@ app.use(
       },
     },
     crossOriginEmbedderPolicy: false,
+    // Preview fetchers load the share image from outside this site.
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
   }),
 );
 app.use(compression());
@@ -76,7 +79,11 @@ if (fs.existsSync(indexHtml)) {
     express.static(path.join(config.clientDist, 'static'), { maxAge: '1y', immutable: true }),
   );
   app.use(express.static(config.clientDist, { maxAge: '1h', index: false }));
-  app.get('/{*splat}', (req, res) => res.sendFile(indexHtml));
+  app.get('/{*splat}', (req, res) => {
+    const html = applySocialMeta(fs.readFileSync(indexHtml, 'utf8'), req.path, req.query);
+    res.set('Cache-Control', 'no-cache');
+    res.type('html').send(html);
+  });
 } else {
   app.get('/', (req, res) => {
     res.type('text').send('KEE API is running. Start the client with `npm run dev`, or run `npm run build` to serve the site from here.');

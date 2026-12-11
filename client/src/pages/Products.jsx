@@ -29,11 +29,22 @@ export default function Products() {
   const filtered = useMemo(() => {
     if (!data) return [];
     const term = query.trim().toLowerCase();
-    return data.products.filter(
-      (product) =>
-        (category === 'all' || product.category === category) &&
-        (!term || `${product.name} ${product.summary} ${product.highlights.join(' ')}`.toLowerCase().includes(term)),
-    );
+    return data.products.filter((product) => {
+      if (category !== 'all' && product.category !== category) return false;
+      if (!term) return true;
+      const haystack = [
+        product.name,
+        product.summary,
+        product.overview,
+        ...(product.highlights || []),
+        ...(product.applications || []),
+        ...(product.features || []).flatMap((feature) => [feature.title, feature.text]),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(term);
+    });
   }, [data, category, query]);
 
   const countFor = (id) => (data ? data.products.filter((p) => id === 'all' || p.category === id).length : 0);
@@ -110,7 +121,7 @@ export default function Products() {
             </p>
           )}
 
-          {loading && <SkeletonGrid count={9} height={340} />}
+          {loading && <SkeletonGrid count={9} height={280} />}
           {error && <ErrorBlock error={error} onRetry={retry} />}
           {data && filtered.length > 0 && (
             <div className="product-grid" key={`${category}-${query}`}>

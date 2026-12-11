@@ -68,8 +68,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.5;
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -114,6 +114,14 @@ p {
   margin-top: 0;
 }
 
+p {
+  margin-bottom: 12px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
 h1,
 h2,
 h3,
@@ -135,20 +143,20 @@ h1 {
   font-size: clamp(2.4rem, 5.2vw, 4.3rem);
   font-weight: 800;
   max-width: 860px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 h2 {
   font-size: clamp(1.9rem, 3.4vw, 3rem);
   max-width: 740px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 h3 {
   font-size: 1.18rem;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 ::selection {
@@ -182,7 +190,8 @@ h3 {
 .standard-cards > *,
 .two-col > *,
 .contact-grid > *,
-.product-detail > *,
+.product-stage__grid > *,
+.product-layout > *,
 .faq-layout > *,
 .hero__layout > * {
   min-width: 0;
@@ -225,7 +234,7 @@ h3 {
   font: 700 0.75rem var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .eyebrow::before {
@@ -376,7 +385,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 /* ---------- Route & scroll progress ---------- */

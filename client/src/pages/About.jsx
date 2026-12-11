@@ -169,7 +169,13 @@ export default function About() {
         </Reveal>
       </section>
 
-      <CtaBand title="Let’s build something dependable together." />
+      <CtaBand
+        title={
+          <>
+            Have a drawing or a specification? <span>Let’s engineer it.</span>
+          </>
+        }
+      />
     </>
   );
 }

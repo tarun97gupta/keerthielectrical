@@ -46,7 +46,7 @@ export default function Projects() {
               text="Four sectors, one standard of workmanship."
             />
           </Reveal>
-          {loading && <SkeletonGrid count={4} className="industry-grid" height={360} />}
+          {loading && <SkeletonGrid count={4} className="industry-grid" height={280} />}
           {error && <ErrorBlock error={error} onRetry={retry} />}
           {data && (
             <div className="industry-grid">
@@ -96,7 +96,7 @@ export default function Projects() {
             </div>
           )}
 
-          {loading && <SkeletonGrid count={6} className="project-grid" height={380} />}
+          {loading && <SkeletonGrid count={6} className="project-grid" height={300} />}
           {projects.length > 0 && (
             <div className="project-grid" key={sector}>
               {projects.map((project, i) => (

@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
+import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { WhatsAppIcon } from './Icon.jsx';
 import { company, navLinks, standards, whatsappLink } from '../data/site.js';
-import { useQuote } from './QuoteModal.jsx';
 
 const productLinks = [
   { label: 'Electrical panels', category: 'panels' },
@@ -16,19 +15,9 @@ const socialIcons = { linkedin: Linkedin, facebook: Facebook, instagram: Instagr
 export default function Footer() {
   const socials = Object.entries(company.social).filter(([, url]) => url);
   const whatsapp = whatsappLink();
-  const { openQuote } = useQuote();
 
   return (
     <footer className="site-footer">
-      <div className="container footer__lead">
-        <h2>
-          Have a drawing or a specification? <span>Let’s engineer it.</span>
-        </h2>
-        <button type="button" className="footer__lead-link" onClick={() => openQuote()} aria-label="Request a quote">
-          <ArrowUpRight size={30} aria-hidden="true" />
-        </button>
-      </div>
-
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link className="brand brand--footer" to="/" viewTransition>

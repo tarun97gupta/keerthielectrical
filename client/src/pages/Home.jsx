@@ -124,7 +124,7 @@ function Categories() {
             </Link>
           </SectionHeading>
         </Reveal>
-        {loading && <SkeletonGrid count={4} className="category-grid" height={420} />}
+        {loading && <SkeletonGrid count={4} className="category-grid" height={320} />}
         {error && <ErrorBlock error={error} onRetry={retry} />}
         {data && (
           <div className="category-grid">

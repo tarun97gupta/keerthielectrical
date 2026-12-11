@@ -1,3 +1,5 @@
+import { enrichProduct } from './productContent.js';
+
 export const productCategories = [
   {
     id: 'panels',
@@ -25,13 +27,8 @@ export const productCategories = [
   },
 ];
 
-// Optional per-product fields shown on the product page when present:
-//   applications: ['Commercial buildings', …]
-//   specs: [['Rated voltage', '415 V AC'], ['Rated current', 'Up to 4000 A'], …]
-//   image: '/assets/products/lt-distribution-panels.jpg'
-//   datasheet: '/downloads/lt-distribution-panels.pdf'
-
-export const products = [
+// Page copy, galleries and specifications are merged from productContent.js.
+const catalog = [
   {
     id: 1,
     slug: 'lt-distribution-panels',
@@ -174,3 +171,5 @@ export const products = [
     highlights: ['Engineering consultation', 'Drawing & design review', 'Turnkey fabrication'],
   },
 ];
+
+export const products = catalog.map(enrichProduct);
