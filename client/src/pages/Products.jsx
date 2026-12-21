@@ -117,7 +117,7 @@ export default function Products() {
           {loading && <SkeletonGrid count={9} height={280} />}
           {error && <ErrorBlock error={error} onRetry={retry} />}
           {data && filtered.length > 0 && (
-            <div className="product-grid" key={`${category}-${query}`}>
+            <div className="product-grid" key={category}>
               {filtered.map((product, i) => (
                 <div key={product.id} className="fade-up" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
                   <ProductCard product={product} categoryLabel={labels[product.category]} />
@@ -127,7 +127,7 @@ export default function Products() {
           )}
           {data && filtered.length === 0 && (
             <div className="empty-state">
-              <p>No products match “{query}”.</p>
+              <p>{query ? `No products match “${query}”.` : 'No products in this category yet.'}</p>
               <button
                 type="button"
                 className="button button--outline"

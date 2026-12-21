@@ -462,7 +462,7 @@
 
 .gallery__slide img {
   width: 100%;
-  height: 260px;
+  height: clamp(200px, 32vh, 260px);
   object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
@@ -577,7 +577,7 @@
   }
 
   .gallery__slide img {
-    height: 240px;
+    height: 220px;
   }
 
   .gallery__slide figcaption {
@@ -722,8 +722,9 @@
 
 .cert-card img {
   width: 100%;
+  height: min(260px, 34vh);
   aspect-ratio: 3 / 4;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 10px;
   background: var(--ground);
 }
@@ -1152,9 +1153,33 @@
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235d6a7e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+
+.field select.is-placeholder {
+  color: #64748b;
+}
+
+.field select option {
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  min-height: 48px;
+}
+
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #94a3b8;
+  color: #7a8699;
 }
 
 .field textarea {
@@ -1456,10 +1481,10 @@
 
 .faq__item summary {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 16px;
+  padding: 16px 20px;
   font: 600 1.04rem/1.4 var(--font-display);
   letter-spacing: -0.015em;
   cursor: pointer;
@@ -1472,7 +1497,6 @@
 
 .faq__icon {
   flex: none;
-  margin-top: 1px;
   width: 32px;
   height: 32px;
   display: grid;
@@ -1491,7 +1515,8 @@
 
 .faq__item p {
   margin: 0;
-  padding: 0 16px 14px;
+  padding: 0 20px 18px;
+  max-width: 68ch;
   color: var(--muted);
 }
 

@@ -248,8 +248,8 @@ function Process() {
 }
 
 function Industries() {
-  const { data } = useApi('/projects');
-  if (!data) return null;
+  const { data, error } = useApi('/projects');
+  if (error) return null;
 
   return (
     <section className="section section--paper">
@@ -265,22 +265,25 @@ function Industries() {
             </Link>
           </SectionHeading>
         </Reveal>
-        <div className="industry-grid">
-          {data.sectors.map((sector, i) => (
-            <Reveal key={sector.id} delay={i * 80}>
-              <article className="industry-card">
-                <img src={sector.image} alt="" loading="lazy" />
-                <div className="industry-card__body">
-                  <span className="industry-card__icon">
-                    <Icon name={sector.icon} size={20} />
-                  </span>
-                  <h3>{sector.name}</h3>
-                  <p>{sector.description}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        {!data && <SkeletonGrid count={4} className="industry-grid" height={300} />}
+        {data && (
+          <div className="industry-grid">
+            {data.sectors.map((sector, i) => (
+              <Reveal key={sector.id} delay={i * 80}>
+                <article className="industry-card">
+                  <img src={sector.image} alt="" loading="lazy" />
+                  <div className="industry-card__body">
+                    <span className="industry-card__icon">
+                      <Icon name={sector.icon} size={20} />
+                    </span>
+                    <h3>{sector.name}</h3>
+                    <p>{sector.description}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

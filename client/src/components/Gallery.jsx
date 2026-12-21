@@ -1,11 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Expand } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Expand, Pause, Play } from 'lucide-react';
 import Lightbox from './Lightbox.jsx';
 import useReducedMotion from '../hooks/useReducedMotion.js';
+
+function useVisible() {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.25 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, visible];
+}
 
 export default function Gallery({ items, interval = 4500 }) {
   const trackRef = useRef(null);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const [viewRef, onScreen] = useVisible();
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(null);
   const reducedMotion = useReducedMotion();
@@ -32,10 +47,10 @@ export default function Gallery({ items, interval = 4500 }) {
   );
 
   useEffect(() => {
-    if (reducedMotion || paused || lightbox !== null) return;
+    if (reducedMotion || paused || stopped || !onScreen || lightbox !== null) return;
     const timer = setInterval(() => go(1), interval);
     return () => clearInterval(timer);
-  }, [go, interval, paused, reducedMotion, lightbox]);
+  }, [go, interval, paused, stopped, onScreen, reducedMotion, lightbox]);
 
   const onScroll = () => {
     const track = trackRef.current;
@@ -44,6 +59,7 @@ export default function Gallery({ items, interval = 4500 }) {
 
   return (
     <div
+      ref={viewRef}
       className="gallery"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -70,6 +86,16 @@ export default function Gallery({ items, interval = 4500 }) {
           ))}
         </div>
         <div className="gallery__arrows">
+          {!reducedMotion && (
+            <button
+              type="button"
+              onClick={() => setStopped((value) => !value)}
+              aria-label={stopped ? 'Play slideshow' : 'Pause slideshow'}
+              aria-pressed={stopped}
+            >
+              {stopped ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+            </button>
+          )}
           <button type="button" onClick={() => go(-1)} aria-label="Previous slide">
             <ArrowLeft size={20} aria-hidden="true" />
           </button>

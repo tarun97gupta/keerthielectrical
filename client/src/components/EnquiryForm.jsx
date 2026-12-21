@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { apiRequest } from '../hooks/useApi.js';
 import { company } from '../data/site.js';
@@ -25,11 +25,16 @@ export default function EnquiryForm({
 }) {
   const [values, setValues] = useState({
     ...empty,
-    requirement: initialRequirement || requirementOptions[0] || '',
+    requirement: initialRequirement || '',
     details: initialDetails,
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '' });
+  const successRef = useRef(null);
+
+  useEffect(() => {
+    if (status.state === 'success') successRef.current?.focus({ preventScroll: false });
+  }, [status.state]);
 
   const update = (event) => {
     const { name, value } = event.target;
@@ -54,7 +59,7 @@ export default function EnquiryForm({
         state: 'success',
         message: `Thanks, ${values.name.trim().split(' ')[0]}. Your enquiry has reached the KEE team — we’ll respond ${company.responseTime}.`,
       });
-      setValues({ ...empty, requirement: requirementOptions[0] || '' });
+      setValues(empty);
     } catch (error) {
       if (error.fields) setErrors(error.fields);
       setStatus({
@@ -86,7 +91,12 @@ export default function EnquiryForm({
 
   if (status.state === 'success') {
     return (
-      <div className={`enquiry-form enquiry-form--success${embedded ? ' enquiry-form--embedded' : ''}`} role="status">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        className={`enquiry-form enquiry-form--success${embedded ? ' enquiry-form--embedded' : ''}`}
+        role="status"
+      >
         <CheckCircle2 size={48} aria-hidden="true" />
         <h3>Enquiry sent</h3>
         <p>{status.message}</p>
@@ -136,7 +146,8 @@ export default function EnquiryForm({
       <div className="field-row">
         <div className="field">
           <label htmlFor={fieldId('requirement')}>What do you need?</label>
-          <select {...field('requirement')}>
+          <select {...field('requirement')} className={values.requirement ? undefined : 'is-placeholder'}>
+            <option value="">Select a product or service</option>
             {requirementOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}

@@ -1,6 +1,20 @@
 import { useEffect, useState } from 'react';
 
 const cache = new Map();
+const inflight = new Map();
+
+function load(path) {
+  if (!inflight.has(path)) {
+    const request = apiRequest(path)
+      .then((data) => {
+        cache.set(path, data);
+        return data;
+      })
+      .finally(() => inflight.delete(path));
+    inflight.set(path, request);
+  }
+  return inflight.get(path);
+}
 
 export async function apiRequest(path, options = {}) {
   const response = await fetch(`/api${path}`, {
@@ -30,17 +44,18 @@ export function useApi(path) {
       setState({ data: cache.get(path), error: null, loading: false });
       return;
     }
-    const controller = new AbortController();
+    let active = true;
     setState((prev) => ({ ...prev, loading: true, error: null }));
-    apiRequest(path, { signal: controller.signal })
+    load(path)
       .then((data) => {
-        cache.set(path, data);
-        setState({ data, error: null, loading: false });
+        if (active) setState({ data, error: null, loading: false });
       })
       .catch((error) => {
-        if (error.name !== 'AbortError') setState({ data: null, error, loading: false });
+        if (active) setState({ data: null, error, loading: false });
       });
-    return () => controller.abort();
+    return () => {
+      active = false;
+    };
   }, [path, attempt]);
 
   return { ...state, retry: () => setAttempt((n) => n + 1) };

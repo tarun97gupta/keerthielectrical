@@ -6,11 +6,15 @@ import { company, whatsappLink } from '../data/site.js';
 
 export default function FloatingActions() {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const { openQuote } = useQuote();
   const whatsapp = whatsappLink();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 700);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 700);
+      setPastHero(window.scrollY > 360);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -18,7 +22,7 @@ export default function FloatingActions() {
 
   return (
     <>
-      <div className="fab-stack">
+      <div className={`fab-stack${pastHero ? ' is-active' : ''}`}>
         <button
           type="button"
           className={`fab fab--top ${scrolled ? 'is-visible' : ''}`}

@@ -8,6 +8,7 @@ const page = (load) => async () => ({ Component: (await load()).default });
 export const router = createBrowserRouter([
   {
     element: <Layout />,
+    hydrateFallbackElement: <div className="app-boot" aria-busy="true" />,
     children: [
       { index: true, element: <Home /> },
       { path: 'about', lazy: page(() => import('./pages/About.jsx')) },

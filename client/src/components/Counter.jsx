@@ -27,9 +27,15 @@ export default function Counter({ value, suffix = '', duration = 1600 }) {
   }, [inView, reducedMotion, value, duration]);
 
   return (
-    <strong ref={ref} className="stat-num" aria-label={`${format(value)}${suffix}`}>
-      {format(current)}
-      {suffix}
+    <strong ref={ref} className="stat-num">
+      <span aria-hidden="true">
+        {format(current)}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {format(value)}
+        {suffix}
+      </span>
     </strong>
   );
 }
