@@ -110,9 +110,14 @@
 }
 
 .brand img {
-  width: 44px;
-  height: 48px;
+  width: auto;
+  height: 54px;
+  max-width: min(280px, 58vw);
   object-fit: contain;
+}
+
+.site-header.is-scrolled .nav-wrap > .brand img {
+  height: 46px;
 }
 
 .brand > span {
@@ -463,6 +468,11 @@
 
   .drawer-head .brand {
     min-width: 0;
+  }
+
+  .drawer-head .brand img {
+    height: 44px;
+    max-width: min(240px, 62vw);
   }
 
   .drawer-head .brand b,
@@ -881,8 +891,9 @@
   }
 
   .nav-wrap > .brand img {
-    width: 38px;
+    width: auto;
     height: 42px;
+    max-width: min(220px, 62vw);
   }
 
   .nav-wrap > .brand b {
@@ -1142,6 +1153,14 @@
 
 .brand--footer {
   color: #fff;
+}
+
+.brand--footer img {
+  height: 58px;
+  max-width: 100%;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 12px;
 }
 
 .brand--footer small {

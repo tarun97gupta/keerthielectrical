@@ -217,11 +217,7 @@ export default function Header() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
         <div className="container nav-wrap">
           <Link className="brand" to="/" aria-label={`${company.name} home`} viewTransition>
-            <img src="/assets/kef-logo.png" alt="" width="44" height="48" />
-            <span>
-              <b>{company.name}</b>
-              <small>Panels · Poles · Structures</small>
-            </span>
+            <img src={company.logo} alt="" width="529" height="160" />
           </Link>
 
           <div className="nav-shell">
@@ -234,11 +230,7 @@ export default function Header() {
           >
             <div className="drawer-head">
               <Link className="brand" to="/" aria-label={`${company.name} home`} viewTransition>
-                <img src="/assets/kef-logo.png" alt="" width="44" height="48" />
-                <span>
-                  <b>{company.name}</b>
-                  <small>{company.tagline}</small>
-                </span>
+                <img src={company.logo} alt="" width="529" height="160" />
               </Link>
               <button
                 ref={closeRef}

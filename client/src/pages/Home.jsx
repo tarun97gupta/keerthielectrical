@@ -85,23 +85,32 @@ function Hero() {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="hero__standards">
-        <div className="container">
-          <ul className="standards__grid">
-            {standards.map((item, i) => (
-              <li key={item.title} className="hero-reveal" style={{ animationDelay: `${400 + i * 70}ms` }}>
-                <span className="standards__icon">
-                  <Icon name={item.icon} size={19} />
-                </span>
-                <div>
-                  <b>{item.title}</b>
-                  <span>{item.text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+function Standards() {
+  return (
+    <section className="standards-band" aria-labelledby="home-standards-title">
+      <div className="container">
+        <Reveal className="standards-band__intro">
+          <p className="eyebrow">Standards & certifications</p>
+          <h2 id="home-standards-title">Built and tested to the codes your project specifies.</h2>
+          <p>Quality systems, assembly standards and enclosure ratings that sit behind every KEE delivery.</p>
+        </Reveal>
+        <ul className="standards-band__grid">
+          {standards.map((item, i) => (
+            <Reveal as="li" key={item.title} delay={i * 70}>
+              <span className="standards-band__icon">
+                <Icon name={item.icon} size={20} />
+              </span>
+              <div>
+                <b>{item.title}</b>
+                <span>{item.text}</span>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -160,7 +169,7 @@ function Categories() {
 
 function Stats() {
   return (
-    <section className="stats-band">
+    <section className="stats-band" aria-label="Company track record">
       <Reveal className="container stats-band__grid">
         {stats.map((stat) => (
           <div key={stat.label}>
@@ -402,8 +411,9 @@ export default function Home() {
       <meta property="og:title" content={`${company.name} — Engineering quality. Building trust.`} />
       <meta property="og:description" content={company.description} />
       <Hero />
-      <Categories />
+      <Standards />
       <Stats />
+      <Categories />
       <WhyUs />
       <Process />
       <Industries />

@@ -158,7 +158,7 @@ export default function About() {
         </section>
       )}
 
-      <section className="stats-band">
+      <section className="stats-band" aria-label="Company track record">
         <Reveal className="container stats-band__grid">
           {stats.map((stat) => (
             <div key={stat.label}>

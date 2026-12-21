@@ -7,6 +7,8 @@ export const company = {
   name: 'Keerthi Electrical Enterprises',
   short: 'KEE',
   tagline: 'Engineering quality. Building trust.',
+  logo: '/assets/kee-logo.png',
+  favicon: '/assets/kee-favicon.png',
   description:
     'Manufacturer of electrical panels, lighting poles, enclosures and engineered steel structures — fabricated in Hyderabad and delivered across India.',
   url: 'https://keerthielectrical.com',
