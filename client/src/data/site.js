@@ -31,7 +31,7 @@ export const company = {
   mapEmbedUrl: 'https://maps.google.com/maps?q=17.5111875,78.4578125&z=16&hl=en&output=embed',
   mapLink: 'https://www.google.com/maps/search/?api=1&query=17.5111875%2C78.4578125',
   hours: 'Mon – Sat, 9:30 AM – 6:30 PM IST',
-  responseTime: 'within two working days',
+  responseTime: 'within 24 hours',
   founded: null,
   social: {
     linkedin: '',
@@ -174,7 +174,7 @@ export const capabilities = [
   'Fabrication, fitting, wiring and inspection under one roof',
   'Design intent, material quality and final performance kept aligned',
   'Every system reviewed before release for site installation',
-  'Documentation supplied with every dispatch',
+  'Documentation provided on request',
 ];
 
 export const faqs = [
@@ -196,7 +196,7 @@ export const faqs = [
   },
   {
     q: 'How quickly will I receive a quotation?',
-    a: 'Our estimation desk responds within 24 hours. For complex or custom requirements, an engineer may call first to clarify the specification.',
+    a: `Our estimation desk responds ${company.responseTime}. For complex or custom requirements, an engineer may call first to clarify the specification.`,
   },
   {
     q: 'What should I include in my enquiry?',

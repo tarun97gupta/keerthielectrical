@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BadgeCheck, CheckCircle2, Expand, Quote } from 'lucide-react';
 import Counter from '../components/Counter.jsx';
@@ -13,6 +13,7 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import { ErrorBlock, SkeletonGrid } from '../components/StatusBlock.jsx';
 import { useQuote } from '../components/QuoteModal.jsx';
 import { useApi } from '../hooks/useApi.js';
+import useReducedMotion from '../hooks/useReducedMotion.js';
 import {
   certificates,
   clients,
@@ -28,6 +29,60 @@ import {
 } from '../data/site.js';
 
 const heroPoints = ['IEC 61439 / IS 8623 assemblies', 'Witness testing on request', 'Pan-India delivery'];
+
+const heroSlides = [
+  { src: '/assets/panel-builder.jpg', alt: 'Technician testing the wiring of an electrical panel' },
+  { src: '/assets/panel-wiring.jpg', alt: 'Control panel with wired components' },
+  { src: '/assets/solar-field.jpg', alt: 'Solar panels on mounting structures' },
+];
+
+function HeroCarousel({ interval = 5000 }) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || paused) return undefined;
+    const timer = setTimeout(() => setActive((i) => (i + 1) % heroSlides.length), interval);
+    return () => clearTimeout(timer);
+  }, [active, paused, reducedMotion, interval]);
+
+  return (
+    <div
+      className="hero__frame"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="KEE at work"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {heroSlides.map((slide, i) => (
+        <img
+          key={slide.src}
+          className={`hero__shot${i === active ? ' is-active' : ''}`}
+          src={slide.src}
+          alt={slide.alt}
+          aria-hidden={i === active ? undefined : 'true'}
+          fetchPriority={i === 0 ? 'high' : undefined}
+          loading={i === 0 ? undefined : 'lazy'}
+        />
+      ))}
+      <div className="hero__dots">
+        {heroSlides.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Show photo ${i + 1} of ${heroSlides.length}`}
+            aria-current={i === active ? 'true' : undefined}
+            onClick={() => setActive(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Hero() {
   const { openQuote } = useQuote();
@@ -65,10 +120,8 @@ function Hero() {
           </ul>
         </div>
 
-        <div className="hero__bento hero-reveal hero-reveal--late" aria-hidden="true">
-          <img className="hero__shot hero__shot--main" src="/assets/panel-builder.jpg" alt="" fetchPriority="high" />
-          <img className="hero__shot hero__shot--a" src="/assets/panel-wiring.jpg" alt="" />
-          <img className="hero__shot hero__shot--b" src="/assets/solar-field.jpg" alt="" />
+        <div className="hero__bento hero-reveal hero-reveal--late">
+          <HeroCarousel />
           <div className="hero__card hero__card--stat">
             <strong>
               {years.value}
@@ -77,7 +130,7 @@ function Hero() {
             <span>{years.label.toLowerCase()} in electrical fabrication</span>
           </div>
           <div className="hero__card hero__card--cert">
-            <BadgeCheck size={22} />
+            <BadgeCheck size={22} aria-hidden="true" />
             <span>
               <b>ISO 9001:2015</b>
               Certified quality system

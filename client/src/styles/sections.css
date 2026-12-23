@@ -130,23 +130,80 @@
 .hero__bento {
   position: relative;
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 12px;
   height: clamp(340px, 30vw, 460px);
 }
 
-.hero__shot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* Hero carousel: one photo at a time, cross-fading */
+.hero__frame {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--navy-800);
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
 }
 
-.hero__shot--main {
-  grid-row: 1 / 3;
+.hero__frame::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(3, 11, 26, 0.7), transparent);
+  pointer-events: none;
+}
+
+.hero__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s var(--ease), transform 6s linear;
+}
+
+.hero__shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero__dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.hero__dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.hero__dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.3s var(--ease), background-color 0.3s;
+}
+
+.hero__dots button[aria-current='true']::before {
+  width: 24px;
+  background: var(--accent);
+}
+
+.hero__dots button:hover::before {
+  background: #fff;
 }
 
 .hero__card {
@@ -370,28 +427,13 @@
 
   .hero__bento {
     height: auto;
-    grid-template-columns: 1.35fr 1fr;
-    grid-template-rows: 148px 112px auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px auto auto;
     gap: 10px;
   }
 
-  .hero__shot {
-    min-height: 0;
-  }
-
-  .hero__shot--main {
-    grid-column: 1;
-    grid-row: 1 / 3;
-  }
-
-  .hero__shot--a {
-    grid-column: 2;
+  .hero__frame {
     grid-row: 1;
-  }
-
-  .hero__shot--b {
-    grid-column: 2;
-    grid-row: 2;
   }
 
   .hero__card,
@@ -408,11 +450,11 @@
   }
 
   .hero__card--stat {
-    grid-row: 3;
+    grid-row: 2;
   }
 
   .hero__card--cert {
-    grid-row: 4;
+    grid-row: 3;
   }
 
   .hero__card--stat strong {
@@ -2178,4 +2220,52 @@ html:has(.product-nav) {
 .not-found p:not(.eyebrow) {
   color: var(--muted);
   font-size: 1.15rem;
+}
+
+/* ---------- Mobile refinements ---------- */
+@media (max-width: 760px) {
+  .hero__dots button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cta__whatsapp,
+  .quote-card__whatsapp {
+    min-height: 44px;
+  }
+
+  /* Put the enquiry form before the contact details on phones. */
+  .contact-grid > :last-child {
+    order: -1;
+  }
+
+  .use-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .use-grid li {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  .category-card__count,
+  .timeline__num {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .category-card {
+    min-height: 228px;
+  }
+
+  .industry-card img {
+    aspect-ratio: 16 / 8;
+  }
+}
+
+@media (max-width: 380px) {
+  .use-grid {
+    grid-template-columns: 1fr;
+  }
 }

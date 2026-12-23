@@ -1519,3 +1519,64 @@ body.quote-open .action-bar {
   right: 12px;
   bottom: 12px;
 }
+
+/* ---------- Mobile refinements ---------- */
+@media (max-width: 760px) {
+  .topbar__links a,
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .breadcrumb {
+    row-gap: 0;
+    margin-bottom: 10px;
+  }
+
+  .site-footer ul {
+    gap: 2px;
+  }
+
+  .site-footer ul:not(.footer__badges):not(.footer__social) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .site-footer ul:not(.footer__badges):not(.footer__social) a.footer__address {
+    display: grid;
+    padding-block: 9px;
+  }
+
+  .footer__contact svg {
+    margin-top: 12px;
+  }
+
+  /* Plain-text rows line up with their icon, like the links do. */
+  .footer__contact li > span {
+    padding-block: 7px;
+  }
+
+  .site-footer .footer__credit {
+    min-height: 44px;
+  }
+
+  .action-bar a,
+  .action-bar button {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Company and Products link lists side by side, so the footer is half as tall. */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+
+  .footer__brand,
+  .footer__grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}

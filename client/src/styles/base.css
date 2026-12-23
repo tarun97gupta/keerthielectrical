@@ -589,3 +589,23 @@ h3 {
     text-align: center;
   }
 }
+
+/* ---------- Touch devices ---------- */
+/* Hover lifts stick after a tap on phones, so only animate where a real pointer hovers. */
+@media (hover: none) {
+  .button:hover,
+  .button:hover svg:last-child:not(:first-child) {
+    transform: none;
+  }
+
+  .text-link:hover {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Comfortable tap targets for inline links (WCAG 2.2 target size). */
+  .text-link {
+    min-height: 44px;
+  }
+}
