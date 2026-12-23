@@ -862,9 +862,9 @@
 .timeline::before {
   content: '';
   position: absolute;
-  top: 28px;
-  left: 28px;
-  right: 28px;
+  top: 32px;
+  left: 32px;
+  right: 32px;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), rgba(127, 180, 255, 0.2));
 }
@@ -876,16 +876,16 @@
 .timeline__dot {
   position: relative;
   z-index: 1;
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
-  margin-bottom: 16px;
-  border: 1px solid rgba(127, 180, 255, 0.35);
-  border-radius: 16px;
-  background: var(--navy-800);
+  margin-bottom: 18px;
+  border: 1px solid rgba(246, 181, 25, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--navy-700), var(--navy-900));
   color: var(--accent);
-  box-shadow: 0 0 0 8px rgba(10, 31, 63, 0.9);
+  box-shadow: 0 0 0 8px rgba(10, 31, 63, 0.9), 0 12px 24px -10px rgba(246, 181, 25, 0.35);
 }
 
 .timeline__num {
@@ -914,9 +914,9 @@
   }
 
   .timeline::before {
-    top: 28px;
-    bottom: 28px;
-    left: 27px;
+    top: 32px;
+    bottom: 32px;
+    left: 31px;
     right: auto;
     width: 2px;
     height: auto;
@@ -924,7 +924,7 @@
   }
 
   .timeline__step {
-    padding-left: 72px;
+    padding-left: 84px;
   }
 
   .timeline__dot {

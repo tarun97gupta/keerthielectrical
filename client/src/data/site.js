@@ -132,7 +132,7 @@ export const whyUs = [
   {
     icon: 'shield',
     title: 'Tested before it leaves',
-    text: 'Routine tests, insulation checks and documented inspection — witness testing on request.',
+    text: 'Routine tests and insulation checks — witness testing on request.',
   },
   {
     icon: 'ruler',
@@ -146,8 +146,8 @@ export const whyUs = [
   },
   {
     icon: 'file',
-    title: 'Documentation included',
-    text: 'Drawings, test records and manuals supplied with every dispatch.',
+    title: 'Documentation provided on request',
+    text: 'Drawings, test records and manuals are available on request.',
   },
 ];
 
@@ -165,9 +165,9 @@ export const partners = [
 ];
 
 export const processSteps = [
-  { icon: 'ruler', title: 'Design & engineering', text: 'Requirement review, single-line diagrams, GA drawings and BOM approval before any metal is cut.' },
-  { icon: 'factory', title: 'Fabrication & assembly', text: 'CNC sheet-metal work, powder coating, busbar fabrication and component assembly in-house.' },
-  { icon: 'clipboard', title: 'Testing & inspection', text: 'Routine tests, insulation checks and documented inspection — with customer witness on request.' },
+  { icon: 'compass', title: 'Design & engineering', text: 'Requirement review, single-line diagrams, GA drawings and BOM approval before any metal is cut.' },
+  { icon: 'hammer', title: 'Fabrication & assembly', text: 'CNC sheet-metal work, powder coating, busbar fabrication and component assembly in-house.' },
+  { icon: 'gauge', title: 'Testing & inspection', text: 'Routine tests, insulation checks and documented inspection — with customer witness on request.' },
   { icon: 'truck', title: 'Dispatch & support', text: 'Protective packing, pan-India logistics and support through installation and commissioning.' },
 ];
 

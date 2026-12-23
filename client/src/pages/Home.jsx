@@ -234,7 +234,7 @@ function Process() {
           {processSteps.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 110} className="timeline__step">
               <span className="timeline__dot">
-                <Icon name={step.icon} size={22} />
+                <Icon name={step.icon} size={28} />
               </span>
               <span className="timeline__num">Step {String(i + 1).padStart(2, '0')}</span>
               <h3>{step.title}</h3>
