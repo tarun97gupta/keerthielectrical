@@ -59,7 +59,6 @@ const sitemapPaths = [
   '/products',
   '/manufacturing',
   '/projects',
-  '/resources',
   '/contact',
   ...products.map((product) => `/products/${product.slug}`),
 ];

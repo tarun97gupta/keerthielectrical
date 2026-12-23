@@ -59,7 +59,6 @@ export const navLinks = [
   { to: '/products', label: 'Products', mega: true },
   { to: '/manufacturing', label: 'Manufacturing' },
   { to: '/projects', label: 'Projects' },
-  { to: '/resources', label: 'Resources' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -142,7 +141,7 @@ export const whyUs = [
   {
     icon: 'truck',
     title: 'Pan-India delivery',
-    text: 'Protective packing, reliable logistics and support through installation and commissioning.',
+    text: 'Protective packing and reliable logistics to sites across India.',
   },
   {
     icon: 'file',
@@ -153,7 +152,7 @@ export const whyUs = [
 
 export const values = [
   { icon: 'ruler', title: 'Engineering first', text: 'Every solution begins with a clear reading of technical and site requirements.' },
-  { icon: 'shield', title: 'Quality controlled', text: 'Workmanship and documented inspection are embedded in our production process.' },
+  { icon: 'shield', title: 'Quality controlled', text: 'Workmanship and inspection are embedded in our production process.' },
   { icon: 'truck', title: 'Delivery focused', text: 'We build durable systems that arrive ready for their working environment.' },
 ];
 
@@ -161,14 +160,14 @@ export const partners = [
   { icon: 'clipboard', title: 'Consultants', text: 'Specification-compliant assemblies with drawings and documentation for approval.' },
   { icon: 'building', title: 'EPC contractors', text: 'Dependable supply schedules and site-ready equipment for large projects.' },
   { icon: 'zap', title: 'Utilities', text: 'Distribution equipment, poles and pole boxes prepared for field installation.' },
-  { icon: 'factory', title: 'Project owners', text: 'Direct engineering support from requirement review through commissioning.' },
+  { icon: 'factory', title: 'Project owners', text: 'Direct engineering support from requirement review through to dispatch.' },
 ];
 
 export const processSteps = [
   { icon: 'compass', title: 'Design & engineering', text: 'Requirement review, single-line diagrams, GA drawings and BOM approval before any metal is cut.' },
   { icon: 'hammer', title: 'Fabrication & assembly', text: 'CNC sheet-metal work, powder coating, busbar fabrication and component assembly in-house.' },
-  { icon: 'gauge', title: 'Testing & inspection', text: 'Routine tests, insulation checks and documented inspection — with customer witness on request.' },
-  { icon: 'truck', title: 'Dispatch & support', text: 'Protective packing, pan-India logistics and support through installation and commissioning.' },
+  { icon: 'gauge', title: 'Testing & inspection', text: 'Routine tests and insulation checks — with customer witness on request.' },
+  { icon: 'truck', title: 'Dispatch & delivery', text: 'Protective packing and pan-India logistics, with every order checked before it leaves.' },
 ];
 
 export const capabilities = [
@@ -189,15 +188,15 @@ export const faqs = [
   },
   {
     q: 'Can we inspect or witness-test the equipment before dispatch?',
-    a: 'Absolutely. Factory visits and customer witness testing can be arranged on request. Every unit also goes through routine tests and documented inspection before it leaves.',
+    a: 'Absolutely. Factory visits and customer witness testing can be arranged on request. Every unit also goes through routine tests before it leaves.',
   },
   {
     q: 'Do you supply outside Telangana?',
-    a: 'Yes. We manufacture in Hyderabad and deliver across India with protective packing, and we support you through installation and commissioning.',
+    a: 'Yes. We manufacture in Hyderabad and deliver across India with protective packing. Installation and commissioning support is available on request.',
   },
   {
     q: 'How quickly will I receive a quotation?',
-    a: `Our estimation desk responds ${company.responseTime}. For complex or custom requirements, an engineer may call first to clarify the specification.`,
+    a: 'Our estimation desk responds within 24 hours. For complex or custom requirements, an engineer may call first to clarify the specification.',
   },
   {
     q: 'What should I include in my enquiry?',

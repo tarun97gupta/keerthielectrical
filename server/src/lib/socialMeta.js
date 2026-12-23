@@ -82,12 +82,6 @@ const pages = {
     description: 'KEE panels and structures serving industrial, infrastructure, utility and energy projects across India.',
     image: images.lines,
   },
-  '/resources': {
-    title: 'Resources | KEE',
-    ogTitle: 'Resources — Keerthi Electrical Enterprises',
-    description: 'KEE catalogues, datasheets and technical notes to support specification and procurement.',
-    image: images.solar,
-  },
   '/contact': {
     title: 'Contact | KEE',
     ogTitle: 'Contact KEE — Keerthi Electrical Enterprises',

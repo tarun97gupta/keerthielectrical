@@ -16,7 +16,6 @@ export const router = createBrowserRouter([
       { path: 'products/:slug', lazy: page(() => import('./pages/ProductDetail.jsx')) },
       { path: 'manufacturing', lazy: page(() => import('./pages/Manufacturing.jsx')) },
       { path: 'projects', lazy: page(() => import('./pages/Projects.jsx')) },
-      { path: 'resources', lazy: page(() => import('./pages/Resources.jsx')) },
       { path: 'contact', lazy: page(() => import('./pages/Contact.jsx')) },
       { path: '*', element: <NotFound /> },
     ],
