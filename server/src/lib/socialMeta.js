@@ -86,7 +86,7 @@ const pages = {
     title: 'Contact | KEE',
     ogTitle: 'Contact KEE — Keerthi Electrical Enterprises',
     description:
-      'Contact KEE for electrical panels, poles and fabrication. Email info@keerthielectrical.com or call +91 99494 34761.',
+      'Contact KEE for electrical panels, poles and fabrication. Email info@keerthielectrical.com or call +91 99598 97333.',
     image: images.panel,
   },
 };

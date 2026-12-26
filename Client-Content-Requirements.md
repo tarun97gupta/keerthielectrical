@@ -9,7 +9,7 @@ Please send the items below so the website at **keerthielectrical.com** can go l
 | Company name | Keerthi Electrical Enterprises |
 | Website | keerthielectrical.com |
 | Support email | info@keerthielectrical.com |
-| Mobile | +91 99494 34761 |
+| Mobile | +91 99598 97333 |
 
 The same mobile number is used for the Call and WhatsApp buttons. Tell us if WhatsApp should use a different number.
 

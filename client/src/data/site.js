@@ -13,10 +13,10 @@ export const company = {
     'Manufacturer of electrical panels, lighting poles, enclosures and engineered steel structures — fabricated in Hyderabad and delivered across India.',
   url: 'https://keerthielectrical.com',
   email: 'info@keerthielectrical.com',
-  phone: '+91 99494 34761',
-  phoneHref: 'tel:+919949434761',
+  phone: '+91 99598 97333',
+  phoneHref: 'tel:+919959897333',
   // Digits only, with country code. Leave empty to hide every WhatsApp button.
-  whatsapp: '919949434761',
+  whatsapp: '919959897333',
   location: 'Hyderabad, Telangana, India',
   // Full postal address of the factory / office. Shown on Contact, the footer, and in search-engine data.
   address: '07-067/3, IDA Jeedimetla, Subhash Nagar, Quthbullapur, Hyderabad, Telangana 500055',
